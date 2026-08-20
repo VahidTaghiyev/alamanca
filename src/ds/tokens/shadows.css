@@ -1,0 +1,19 @@
+:root {
+  /* The storefront has NO drop shadows. Every "bordered" surface is a 1px
+     inset ring so it never pushes layout. */
+  --ring-card: inset 0 0 0 1px rgba(0, 0, 0, 0.1); /* @kind shadow */
+  --ring-hairline: inset 0 0 0 0.5px rgba(0, 0, 0, 0.1); /* @kind shadow */
+  --ring-swatch: inset 0 0 0 1px rgba(0, 0, 0, 0.2); /* @kind shadow */
+  --ring-swatch-selected: inset 0 0 0 2px rgba(0, 0, 0, 0.2); /* @kind shadow */
+  --ring-social: inset 0 0 0 1px rgba(0, 0, 0, 0.2); /* @kind shadow */
+
+  /* The one true shadow in the file: the payment-mark cards in the footer. */
+  --shadow-badge:
+    0 0 0 0.224px rgb(214, 220, 229),
+    0 4.482px 8.964px 0 rgba(183, 183, 183, 0.08),
+    0 0.448px 4.482px 0 rgba(183, 183, 183, 0.08);
+
+  /* Untitled UI library primitives */
+  --shadow-library-xs: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
+  --ring-library-focus: 0 0 0 4px rgb(244, 235, 255); /* @kind shadow */
+}

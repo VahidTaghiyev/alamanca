@@ -1,0 +1,14 @@
+/* Untitled UI library tokens.
+   The source .fig imports four component families from an external Untitled UI
+   library for its pagination control (Button, _Button base, _Dot,
+   _Pagination number base). Those families keep their own palette and typeface
+   (Inter) — they are NOT part of the storefront language. Only the values below
+   were resolvable from the file; the remaining hierarchy fills are library
+   style references the .fig does not carry. See readme.md > Caveats. */
+:root {
+  --library-brand-600: rgb(127, 86, 217);
+  --library-brand-100: rgb(244, 235, 255);
+  --library-brand-50: rgb(249, 245, 255);
+  --library-gray-900: rgb(16, 24, 40);
+  --library-gray-500: rgb(102, 112, 133);
+}

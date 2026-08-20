@@ -1,0 +1,40 @@
+/* The source file is hand-spaced, not on a strict 4/8 grid. These are the
+   values that actually recur — use them literally; do not round. */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-2h: 10px;
+  --space-3: 12px;
+  --space-3h: 13px;
+  --space-4: 14px;
+  --space-5: 16px;
+  --space-6: 20px;
+  --space-7: 24px;
+  --space-8: 25px;
+  --space-9: 26px;
+  --space-10: 28px;
+  --space-11: 32px;
+  --space-12: 35px;
+  --space-13: 40px;
+  --space-14: 54px;
+  --space-15: 64px;
+
+  /* ── Page frame */
+  --page-desktop: 1440px;
+  --page-mobile: 390px;
+  --container: 1240px;
+  --gutter-desktop: 100px;
+  --gutter-mobile: 16px;
+
+  /* ── Recurring block geometry */
+  --card-pad: 20px 24px;       /* filter panel, order summary */
+  --review-pad: 28px 32px;     /* review / testimonial card */
+  --pill-pad: 16px 54px;       /* primary CTA */
+  --field-pad: 12px 16px;      /* search, promo-code field */
+  --chip-pad: 10px 20px;       /* size chip, category filter */
+  --chip-pad-lg: 12px 24px;    /* PDP size chip */
+  --tag-pad: 6px 14px;         /* discount badge */
+  --stepper-pad: 16px 20px;    /* quantity stepper */
+  --product-card: 295px;       /* product-card photo plate, square-ish 295x298 */
+  --tap-min: 44px;
+}

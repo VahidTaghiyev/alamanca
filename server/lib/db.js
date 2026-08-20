@@ -1,0 +1,96 @@
+import { PrismaClient } from '@prisma/client';
+
+export const prisma = new PrismaClient();
+
+export function finalPrice(product, rate) {
+  const base = Number(product.usd) * Number(rate);
+  return product.mType === 'flat' ? base + Number(product.mVal) : base * (1 + Number(product.mVal) / 100);
+}
+
+export function formatDateLabel(d = new Date()) {
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+export function etaWindow(from = new Date()) {
+  const etaFrom = new Date(from.getTime() + 14 * 86400000);
+  const etaTo = new Date(from.getTime() + 18 * 86400000);
+  return `${formatDateLabel(etaFrom)} – ${formatDateLabel(etaTo)}`;
+}
+
+export function productToClient(p) {
+  let notes = { top: [], heart: [], base: [] };
+  try {
+    notes = typeof p.notes === 'string' ? JSON.parse(p.notes) : p.notes;
+  } catch {
+    /* keep default */
+  }
+  return {
+    id: p.id,
+    slug: p.slug,
+    brand: p.brand,
+    name: p.name,
+    size: p.size,
+    conc: p.conc,
+    gender: p.gender,
+    usd: Number(p.usd),
+    mType: p.mType,
+    mVal: Number(p.mVal),
+    joma: p.joma,
+    image: p.image,
+    stock: p.stock,
+    listed: p.listed,
+    featured: p.featured,
+    desc: [p.descEn, p.descAz],
+    description: [p.descEn, p.descAz],
+    notes,
+    status: p.status === 'ACTIVE' ? 'active' : 'archived',
+    createdAt: p.createdAt.toISOString(),
+    updatedAt: p.updatedAt.toISOString(),
+  };
+}
+
+export function orderToClient(o) {
+  let items = [];
+  try {
+    items = typeof o.items === 'string' ? JSON.parse(o.items) : o.items;
+  } catch {
+    items = [];
+  }
+  return {
+    id: o.id,
+    customer: o.customer,
+    phone: o.phone,
+    email: o.email,
+    city: o.city,
+    address: o.address,
+    items,
+    status: o.status,
+    paymentStatus: o.paymentStatus,
+    paymentRef: o.paymentRef,
+    totalAzn: Number(o.totalAzn),
+    subtotalAzn: Number(o.subtotalAzn),
+    feeAzn: Number(o.feeAzn),
+    date: o.dateLabel,
+    carrier: o.carrier,
+    eta: o.eta,
+    note: [o.noteEn, o.noteAz],
+    createdAt: o.createdAt.toISOString(),
+    paidAt: o.paidAt?.toISOString() || null,
+  };
+}
+
+export async function getSettings() {
+  let settings = await prisma.settings.findUnique({ where: { id: 1 } });
+  if (!settings) {
+    settings = await prisma.settings.create({
+      data: { id: 1, exchangeRate: 1.7, customsShippingFee: 18 },
+    });
+  }
+  return settings;
+}
+
+export async function nextOrderId() {
+  const count = await prisma.order.count();
+  return `ALM-${2845 + count}`;
+}

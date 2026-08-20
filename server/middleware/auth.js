@@ -1,0 +1,28 @@
+import { getSessionUser, verifyCookie } from '../services/auth.js';
+
+export async function requireAdmin(req, res, next) {
+  const raw = req.cookies?.alamanca_session;
+  const token = verifyCookie(raw);
+  if (!token) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+
+  const user = await getSessionUser(token);
+  if (!user) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+
+  req.admin = user;
+  req.sessionToken = token;
+  next();
+}
+
+export async function optionalAdmin(req, _res, next) {
+  const raw = req.cookies?.alamanca_session;
+  const token = verifyCookie(raw);
+  if (token) {
+    req.admin = await getSessionUser(token);
+    req.sessionToken = token;
+  }
+  next();
+}

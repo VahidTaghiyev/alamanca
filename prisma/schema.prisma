@@ -1,0 +1,115 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum PerfumeStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+enum StockLevel {
+  in
+  low
+  out
+}
+
+enum MarkupType {
+  percent
+  flat
+}
+
+enum OrderStatus {
+  pending_payment
+  ordered
+  purchased
+  shipped
+  customs
+  delivery
+  delivered
+  cancelled
+  expired
+}
+
+enum PaymentStatus {
+  pending
+  paid
+  failed
+  refunded
+}
+
+model Product {
+  id        String        @id
+  slug      String        @unique
+  brand     String
+  name      String
+  size      String
+  conc      String
+  gender    String
+  usd       Float
+  mType     MarkupType    @default(percent)
+  mVal      Float
+  joma      String        @default("")
+  image     String        @default("")
+  stock     StockLevel    @default(in)
+  listed    Boolean       @default(true)
+  featured  Boolean       @default(false)
+  descEn    String        @default("")
+  descAz    String        @default("")
+  notes     String        @default("{\"top\":[],\"heart\":[],\"base\":[]}")
+  status    PerfumeStatus @default(ACTIVE)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+model Order {
+  id            String        @id
+  customer      String
+  phone         String
+  email         String
+  city          String
+  address       String
+  items         String
+  status        OrderStatus   @default(pending_payment)
+  paymentStatus PaymentStatus @default(pending)
+  paymentRef    String?
+  totalAzn      Float
+  subtotalAzn   Float
+  feeAzn        Float
+  carrier       String        @default("")
+  eta           String        @default("")
+  noteEn        String        @default("")
+  noteAz        String        @default("")
+  dateLabel     String        @default("")
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  paidAt        DateTime?
+}
+
+model Settings {
+  id                 Int      @id @default(1)
+  exchangeRate       Float    @default(1.7)
+  customsShippingFee Float    @default(18)
+  lastRateUpdate     DateTime @default(now())
+}
+
+model AdminUser {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         String   @default("admin")
+  createdAt    DateTime @default(now())
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}

@@ -1,0 +1,47 @@
+@import './ds/styles.css';
+
+/* Keyframes the design canvas defines inline. */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+:root {
+  /* Integral CF is a commercial face with no web distribution; the canvas
+     substitutes Archivo Black for display type, so the app does the same. */
+  --font-display: 'Archivo Black', 'Integral CF', -apple-system, sans-serif;
+}
+
+* { -webkit-font-smoothing: antialiased; }
+
+body {
+  margin: 0;
+  background: #fff;
+  font-synthesis-weight: none;
+}
+
+a { color: rgb(0, 0, 0); text-decoration: none; }
+a:hover { color: rgba(0, 0, 0, 0.6); }
+
+input, select, textarea, button { font-family: 'Satoshi', -apple-system, sans-serif; }
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid rgb(0, 0, 0);
+  outline-offset: 2px;
+}
+
+button[disabled] { cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

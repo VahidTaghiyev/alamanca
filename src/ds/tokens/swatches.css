@@ -1,0 +1,24 @@
+/* Product colour swatches, exactly as drawn in the Filters panel.
+   Saturated, near-primary hues plus three muted earth tones. */
+:root {
+  --swatch-green: rgb(0, 193, 43);
+  --swatch-red: rgb(245, 6, 6);
+  --swatch-yellow: rgb(245, 221, 6);
+  --swatch-orange: rgb(245, 121, 6);
+  --swatch-cyan: rgb(6, 202, 245);
+  --swatch-blue: rgb(6, 58, 245);
+  --swatch-purple: rgb(125, 6, 245);
+  --swatch-pink: rgb(245, 6, 164);
+  --swatch-olive: rgb(79, 70, 49);
+  --swatch-forest: rgb(49, 79, 74);
+  --swatch-navy: rgb(49, 52, 79);
+  --swatch-black: rgb(0, 0, 0);
+  --swatch-white: rgb(255, 255, 255);
+
+  /* Payment-mark brand colours read off the footer badges */
+  --pay-visa: rgb(20, 52, 203);
+  --pay-mastercard: rgb(247, 158, 27);
+  --pay-paypal: rgb(23, 155, 215);
+  --pay-applepay: rgb(0, 0, 8);
+  --pay-googlepay: rgb(233, 66, 53);
+}

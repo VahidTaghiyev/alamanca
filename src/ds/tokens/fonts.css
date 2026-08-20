@@ -1,0 +1,26 @@
+/* Satoshi — the file's working typeface (Regular 400 / Medium 500 / Bold 700).
+   Served by the Indian Type Foundry's own free-font CDN, Fontshare. This is the
+   REAL face used in the source .fig, not a substitute. */
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap');
+
+/* Integral CF Bold — the display face in the source .fig, and the only font the
+   project is MISSING. It is a commercial Fontfabric release with no free web
+   distribution, so no CDN can serve it and nothing is substituted for it: the
+   @font-face below resolves to a locally installed copy if the viewer has one,
+   otherwise display type falls back to the generic sans in --font-display.
+   ACTION NEEDED: drop IntegralCF-Bold.woff2 into assets/fonts/ and add it to
+   the src list below. See readme.md > Caveats. */
+
+/* Inter — belongs to the imported Untitled UI library components only
+   (Button, _Button base, _Dot, _Pagination number base). Never use it for
+   storefront copy. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+@font-face {
+  font-family: 'Integral CF';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  /* Add: url('../assets/fonts/IntegralCF-Bold.woff2') format('woff2'), */
+  src: local('Integral CF Bold'), local('IntegralCF-Bold');
+}

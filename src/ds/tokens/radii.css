@@ -1,0 +1,7 @@
+:root {
+  --radius-pill: 62px;   /* every button, chip, field and stepper */
+  --radius-card: 20px;   /* product plate, review card, filter panel, newsletter */
+  --radius-badge: 5.378571510314941px; /* payment mark card */
+  --radius-round: 50%;   /* colour swatch, social button */
+  --radius-library: 8px; /* Untitled UI library primitives only */
+}

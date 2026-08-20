@@ -1,0 +1,9 @@
+/* Minimal element defaults so a bare page picks up the brand voice. */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { margin: 0; font: var(--type-body); color: var(--text-strong); background: var(--surface-page); }
+* { text-wrap: pretty; }
+a { color: var(--ink); text-decoration: none; }
+a:hover { color: var(--ink-700); }
+a:active { color: var(--ink-700); }
+img { display: block; max-width: 100%; }
+button { font: inherit; }

@@ -1,0 +1,43 @@
+:root {
+  /* ── Ink: the whole storefront is black-on-white. Body copy is pure black at
+     reduced alpha rather than a grey hex — copy these alphas verbatim. */
+  --ink: rgb(0, 0, 0);
+  --ink-700: rgba(0, 0, 0, 0.6);
+  --ink-500: rgba(0, 0, 0, 0.4);
+  --ink-300: rgba(0, 0, 0, 0.2);
+  --ink-200: rgba(0, 0, 0, 0.1);
+  --ink-100: rgba(0, 0, 0, 0.06);
+  --white: rgb(255, 255, 255);
+  --ink-soft: rgb(26, 26, 26);
+
+  /* ── Surfaces. Four near-identical off-whites appear in the file; they are
+     NOT interchangeable — each belongs to a specific block. */
+  --surface-page: rgb(255, 255, 255);
+  --surface-subtle: rgb(240, 240, 240);   /* chips, search field, footer plate */
+  --surface-product: rgb(240, 238, 237);  /* product-card photo plate */
+  --surface-hero: rgb(242, 240, 241);     /* hero band */
+  --surface-alt-1: rgb(243, 241, 239);
+  --surface-alt-2: rgb(244, 241, 244);
+  --surface-invert: rgb(0, 0, 0);         /* promo bar, brand marquee, newsletter */
+
+  /* ── Accents. Exactly three, each with one job. */
+  --star: rgb(255, 198, 51);              /* rating stars */
+  --sale: rgb(255, 51, 51);               /* struck price, discount %, remove */
+  --sale-tint: rgba(255, 51, 51, 0.1);    /* discount-badge fill */
+  --verified: rgb(1, 171, 49);            /* verified-reviewer check */
+
+  /* ── Lines */
+  --line: rgba(0, 0, 0, 0.1);
+  --line-badge: rgb(214, 220, 229);
+
+  /* ── Semantic aliases — prefer these in components */
+  --text-strong: var(--ink);
+  --text-body: var(--ink-700);
+  --text-placeholder: var(--ink-500);
+  --text-invert: var(--white);
+  --border-hairline: var(--line);
+  --border-swatch: var(--ink-300);
+  --fill-pill: var(--ink);
+  --fill-pill-quiet: var(--surface-subtle);
+  --fill-pill-active: var(--ink-100);
+}

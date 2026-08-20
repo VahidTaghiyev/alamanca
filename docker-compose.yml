@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: alamanca
+      POSTGRES_PASSWORD: alamanca
+      POSTGRES_DB: alamanca
+    ports:
+      - "5432:5432"
+    volumes:
+      - alamanca_pg:/var/lib/postgresql/data
+
+volumes:
+  alamanca_pg:

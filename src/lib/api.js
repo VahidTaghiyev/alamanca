@@ -1,0 +1,61 @@
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
+async function request(path, options = {}) {
+  const res = await fetch(`${API_BASE}${path}`, {
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options.headers || {}),
+    },
+    ...options,
+  });
+
+  const text = await res.text();
+  let data = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    data = text;
+  }
+
+  if (!res.ok) {
+    const err = new Error(data?.error || res.statusText || 'Request failed');
+    err.status = res.status;
+    err.data = data;
+    throw err;
+  }
+
+  return data;
+}
+
+export const api = {
+  health: () => request('/api/health'),
+
+  getProducts: () => request('/api/products'),
+  getProduct: (idOrSlug) => request(`/api/products/${encodeURIComponent(idOrSlug)}`),
+  createProduct: (body) => request('/api/products', { method: 'POST', body: JSON.stringify(body) }),
+  updateProduct: (id, body) => request(`/api/products/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify(body) }),
+  deleteProduct: (id) => request(`/api/products/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+
+  getSettings: () => request('/api/settings'),
+  updateSettings: (body) => request('/api/settings', { method: 'PATCH', body: JSON.stringify(body) }),
+
+  createOrder: (body) => request('/api/orders', { method: 'POST', body: JSON.stringify(body) }),
+  trackOrder: (q) => request(`/api/orders/track?q=${encodeURIComponent(q)}`),
+  getOrder: (id) => request(`/api/orders/${encodeURIComponent(id)}`),
+  getOrders: () => request('/api/orders'),
+  updateOrder: (id, body) => request(`/api/orders/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(body) }),
+
+  login: (email, password) => request('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }),
+  logout: () => request('/api/auth/logout', { method: 'POST' }),
+  me: () => request('/api/auth/me'),
+};
+
+export function jomashopUrl(product) {
+  const raw = product?.joma?.trim();
+  if (raw) {
+    if (raw.startsWith('http')) return raw;
+    return `https://www.${raw.replace(/^www\./, '')}`;
+  }
+  return `https://www.jomashop.com/search?q=${encodeURIComponent(`${product.brand} ${product.name}`)}`;
+}

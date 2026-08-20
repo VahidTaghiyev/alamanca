@@ -1,0 +1,47 @@
+:root {
+  /* Integral CF is not yet in the project — see tokens/fonts.css. */
+  --font-display: 'Integral CF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-library: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* ── Display / Integral CF Bold. All-caps, line-height at or below cap height. */
+  --type-hero: var(--weight-bold) 64px/64px var(--font-display);
+  --type-hero-mobile: var(--weight-bold) 36px/34px var(--font-display);
+  --type-section: var(--weight-bold) 48px/100% var(--font-display);
+  --type-section-mobile: var(--weight-bold) 32px/100% var(--font-display);
+  --type-product-title: var(--weight-bold) 40px/48px var(--font-display);
+  --type-newsletter: var(--weight-bold) 40px/45px var(--font-display);
+  --type-wordmark: var(--weight-bold) 32px/100% var(--font-display);
+  --type-wordmark-footer: var(--weight-bold) 33.45454788208008px/100% var(--font-display);
+  --type-wordmark-mobile: var(--weight-bold) 25.19999885559082px/100% var(--font-display);
+  --type-wordmark-mobile-footer: var(--weight-bold) 28.847034454345703px/100% var(--font-display);
+
+  /* ── Text / Satoshi */
+  --type-stat: var(--weight-bold) 40px/100% var(--font-body);
+  --type-stat-mobile: var(--weight-bold) 24px/100% var(--font-body);
+  --type-price: var(--weight-bold) 24px/100% var(--font-body);
+  --type-price-mobile: var(--weight-bold) 20px/100% var(--font-body);
+  --type-heading-24: var(--weight-bold) 24px/100% var(--font-body);
+  --type-heading-20: var(--weight-bold) 20px/100% var(--font-body);
+  --type-name-20: var(--weight-bold) 20px/22px var(--font-body);
+  --type-row-20: var(--weight-regular) 20px/100% var(--font-body);
+  --type-body: var(--weight-regular) 16px/22px var(--font-body);
+  --type-body-mobile: var(--weight-regular) 14px/20px var(--font-body);
+  --type-label: var(--weight-medium) 16px/100% var(--font-body);
+  --type-label-sm: var(--weight-medium) 14px/100% var(--font-body);
+  --type-link: var(--weight-regular) 16px/100% var(--font-body);
+  --type-footer-link: var(--weight-regular) 16px/19px var(--font-body);
+  --type-meta: var(--weight-regular) 14px/22px var(--font-body);
+  --type-meta-tight: var(--weight-regular) 14px/100% var(--font-body);
+  --type-caption: var(--weight-regular) 12px/22px var(--font-body);
+  --type-caption-tight: var(--weight-medium) 12px/100% var(--font-body);
+  --type-micro: var(--weight-medium) 10px/100% var(--font-body);
+
+  /* Footer column headings: 16px medium, 18px leading, 3px tracking, uppercase */
+  --type-eyebrow: var(--weight-medium) 16px/18px var(--font-body);
+  --tracking-eyebrow: 3px;
+}
