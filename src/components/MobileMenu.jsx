@@ -114,9 +114,9 @@ export function MobileMenu() {
 
         <button
           type="button"
-          onClick={() => {
+          onClick={async () => {
             if (isAuthed) {
-              logout();
+              await logout();
               toastKey('toastLoggedOut');
               go('/');
             } else {

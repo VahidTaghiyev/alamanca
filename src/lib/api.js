@@ -1,13 +1,14 @@
-const API_BASE = import.meta.env.VITE_API_URL || '';
+const API_BASE = '';
 
 async function request(path, options = {}) {
+  const { headers: extraHeaders, ...rest } = options;
   const res = await fetch(`${API_BASE}${path}`, {
     credentials: 'include',
+    ...rest,
     headers: {
       'Content-Type': 'application/json',
-      ...(options.headers || {}),
+      ...(extraHeaders || {}),
     },
-    ...options,
   });
 
   const text = await res.text();
@@ -19,7 +20,7 @@ async function request(path, options = {}) {
   }
 
   if (!res.ok) {
-    const err = new Error(data?.error || res.statusText || 'Request failed');
+    const err = new Error(data?.message || data?.error || res.statusText || 'Request failed');
     err.status = res.status;
     err.data = data;
     throw err;
@@ -47,7 +48,8 @@ export const api = {
   updateOrder: (id, body) => request(`/api/orders/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(body) }),
 
   login: (email, password) => request('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }),
-  logout: () => request('/api/auth/logout', { method: 'POST' }),
+  signup: (email, password) => request('/api/auth/signup', { method: 'POST', body: JSON.stringify({ email, password }) }),
+  logout: () => request('/api/auth/logout', { method: 'POST', body: '{}' }),
   me: () => request('/api/auth/me'),
 };
 

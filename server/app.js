@@ -32,6 +32,10 @@ export function createApp() {
   app.use('/api/settings', settingsRoutes);
   app.use('/api/payments', paymentRoutes);
 
+  app.use('/api', (req, res) => {
+    res.status(404).json({ error: 'Not found', message: `No API route for ${req.method} ${req.originalUrl}` });
+  });
+
   app.use((err, _req, res, _next) => {
     console.error(err);
     res.status(500).json({ error: 'Internal server error' });

@@ -8,7 +8,7 @@ export async function requireAdmin(req, res, next) {
   }
 
   const user = await getSessionUser(token);
-  if (!user) {
+  if (!user || user.role !== 'admin') {
     return res.status(401).json({ error: 'Unauthorized' });
   }
 

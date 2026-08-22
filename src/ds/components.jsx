@@ -69,7 +69,7 @@ export function PillButton({
   return (
     <Tag
       className={className}
-      type={as === 'button' ? 'button' : undefined}
+      type={as === 'button' ? rest.type || 'button' : undefined}
       style={{
         display: block ? 'flex' : 'inline-flex',
         width: block ? '100%' : undefined,

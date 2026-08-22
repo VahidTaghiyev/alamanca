@@ -17,23 +17,66 @@ export async function ensureAdminUser() {
   return prisma.adminUser.create({ data: { email, passwordHash, name, role: 'admin' } });
 }
 
-export async function loginAdmin(email, password) {
-  const user = await prisma.adminUser.findUnique({ where: { email: email.trim().toLowerCase() } });
-  if (!user) return null;
+export function publicUser(user, role = 'customer') {
+  return { email: user.email, name: user.name || user.email, role };
+}
 
-  const ok = await bcrypt.compare(password, user.passwordHash);
-  if (!ok) return null;
-
+export async function createSession(userId) {
   const token = crypto.randomBytes(32).toString('hex');
   const expiresAt = new Date(Date.now() + SESSION_DAYS * 86400000);
+  await prisma.session.create({ data: { userId, token, expiresAt } });
+  return { token, expiresAt };
+}
 
-  await prisma.session.create({ data: { userId: user.id, token, expiresAt } });
+export async function signupUser(email, password) {
+  const normalized = email.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) {
+    return { error: 'invalid_email', status: 400 };
+  }
+  if (!password || String(password).length < 8) {
+    return { error: 'password_short', status: 400 };
+  }
 
-  return {
-    token,
-    user: { email: user.email, name: user.name, role: user.role },
-    expiresAt,
-  };
+  const [admin, existing] = await Promise.all([
+    prisma.adminUser.findUnique({ where: { email: normalized } }),
+    prisma.user.findUnique({ where: { email: normalized } }),
+  ]);
+  if (admin || existing) {
+    return { error: 'email_taken', status: 409 };
+  }
+
+  const passwordHash = await bcrypt.hash(String(password), 12);
+  try {
+    const user = await prisma.user.create({ data: { email: normalized, passwordHash } });
+    const { token, expiresAt } = await createSession(user.id);
+    return {
+      token,
+      expiresAt,
+      user: publicUser(user, 'customer'),
+    };
+  } catch (err) {
+    if (err?.code === 'P2002') return { error: 'email_taken', status: 409 };
+    throw err;
+  }
+}
+
+export async function loginAdmin(email, password) {
+  const normalized = email.trim().toLowerCase();
+
+  const admin = await prisma.adminUser.findUnique({ where: { email: normalized } });
+  if (admin) {
+    const ok = await bcrypt.compare(password, admin.passwordHash);
+    if (!ok) return null;
+    const { token, expiresAt } = await createSession(admin.id);
+    return { token, expiresAt, user: publicUser(admin, 'admin') };
+  }
+
+  const user = await prisma.user.findUnique({ where: { email: normalized } });
+  if (!user) return null;
+  const ok = await bcrypt.compare(password, user.passwordHash);
+  if (!ok) return null;
+  const { token, expiresAt } = await createSession(user.id);
+  return { token, expiresAt, user: publicUser(user, 'customer') };
 }
 
 export async function logoutAdmin(token) {
@@ -50,10 +93,13 @@ export async function getSessionUser(token) {
     return null;
   }
 
-  const user = await prisma.adminUser.findUnique({ where: { id: session.userId } });
+  const admin = await prisma.adminUser.findUnique({ where: { id: session.userId } });
+  if (admin) return publicUser(admin, 'admin');
+
+  const user = await prisma.user.findUnique({ where: { id: session.userId } });
   if (!user) return null;
 
-  return { email: user.email, name: user.name, role: user.role };
+  return publicUser(user, 'customer');
 }
 
 export function signCookie(token) {

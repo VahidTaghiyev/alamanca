@@ -42,9 +42,9 @@ export function Header() {
     color: 'var(--ink)',
   };
 
-  const onLoginClick = () => {
+  const onLoginClick = async () => {
     if (isAuthed) {
-      logout();
+      await logout();
       toastKey('toastLoggedOut');
       navigate('/');
     } else {

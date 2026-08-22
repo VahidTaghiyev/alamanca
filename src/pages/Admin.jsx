@@ -75,10 +75,11 @@ export function Admin() {
             </button>
             <button
               type="button"
-              onClick={() => {
-                logout();
+              onClick={async () => {
+                await logout();
                 toastKey('toastLoggedOut');
                 navigate('/');
+                window.scrollTo(0, 0);
               }}
               style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', font: 'var(--type-label-sm)', color: 'var(--ink-700)' }}
             >

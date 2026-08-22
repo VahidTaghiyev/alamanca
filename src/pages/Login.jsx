@@ -9,7 +9,7 @@ const DEMO_ADMIN = { email: 'alamanca@admin.az', password: 'adminaz' };
 
 export function Login() {
   const { t, toastKey } = useStore();
-  const { isAuthed, login } = useAuth();
+  const { isAuthed, isAdmin, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const pageRef = useRef(null);
@@ -23,10 +23,10 @@ export function Login() {
   usePageEnter(pageRef, []);
   useEnterStagger(pageRef, '[data-login-block]', []);
 
-  const target = location.state?.from || '/admin';
+  const target = isAdmin || location.state?.from?.startsWith('/admin') ? location.state?.from || '/admin' : '/';
 
   // Already signed in — there is nothing to log into.
-  if (isAuthed) return <Navigate to={target} replace />;
+  if (isAuthed) return <Navigate to={isAdmin ? target : '/'} replace />;
 
   const field = (value, onChange, placeholder, type, hasError, extra) => (
     <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
@@ -55,6 +55,7 @@ export function Login() {
 
   const submit = async (e) => {
     e.preventDefault();
+    if (busy) return;
     const next = {};
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) next.email = t.loginReqEmail;
     if (!password) next.password = t.loginReqPassword;
@@ -65,14 +66,20 @@ export function Login() {
     }
     setErrors({});
     setBusy(true);
-    const result = await login(email, password);
-    setBusy(false);
-    if (result.ok) {
-      toastKey('toastLoggedIn');
-      navigate(target, { replace: true });
-      window.scrollTo(0, 0);
-    } else {
+    try {
+      const result = await login(email, password);
+      if (result.ok) {
+        toastKey('toastLoggedIn');
+        const dest = result.user?.role === 'admin' ? target : '/';
+        navigate(dest, { replace: true });
+        window.scrollTo(0, 0);
+      } else {
+        setFailed(true);
+      }
+    } catch {
       setFailed(true);
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -178,9 +185,34 @@ export function Login() {
           </div>
         ) : null}
 
-        <PillButton as="button" block disabled={busy} style={busy ? { opacity: 0.7 } : undefined} onClick={submit}>
+        <PillButton
+          as="button"
+          type="submit"
+          block
+          disabled={busy}
+          style={busy ? { opacity: 0.7, pointerEvents: 'none' } : undefined}
+        >
           {busy ? t.loginBusy : t.loginCta}
         </PillButton>
+
+        <button
+          type="button"
+          onClick={() => {
+            navigate('/signup');
+            window.scrollTo(0, 0);
+          }}
+          style={{
+            background: 'none',
+            border: 0,
+            padding: 0,
+            cursor: 'pointer',
+            font: 'var(--type-label-sm)',
+            color: 'var(--ink-700)',
+            alignSelf: 'center',
+          }}
+        >
+          {t.signupCtaLink}
+        </button>
 
         <button
           type="button"
