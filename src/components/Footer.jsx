@@ -8,7 +8,7 @@ export function Footer() {
   const goShop = useGoShop();
   const goSection = useGoSection();
   const navigate = useNavigate();
-  const { isAuthed } = useAuth();
+  const { isAdmin } = useAuth();
 
   const go = (path) => {
     navigate(path);
@@ -42,7 +42,7 @@ export function Footer() {
         { label: t.fl9, onClick: () => goSection('how') },
         { label: t.fl10, onClick: () => go('/terms') },
         { label: t.fl11, onClick: () => goSection('pricing') },
-        { label: t.fl12, onClick: () => go(isAuthed ? '/admin' : '/login') },
+        ...(isAdmin ? [{ label: t.fl12, onClick: () => go('/admin') }] : []),
         { label: t.flPrivacy, onClick: () => go('/privacy') },
       ],
     },

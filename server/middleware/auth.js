@@ -17,6 +17,23 @@ export async function requireAdmin(req, res, next) {
   next();
 }
 
+export async function requireAuth(req, res, next) {
+  const raw = req.cookies?.alamanca_session;
+  const token = verifyCookie(raw);
+  if (!token) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+
+  const user = await getSessionUser(token);
+  if (!user) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+
+  req.user = user;
+  req.sessionToken = token;
+  next();
+}
+
 export async function optionalAdmin(req, _res, next) {
   const raw = req.cookies?.alamanca_session;
   const token = verifyCookie(raw);

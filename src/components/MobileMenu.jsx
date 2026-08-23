@@ -9,7 +9,7 @@ import { useOverlayEnter } from '../anim/motion.js';
 export function MobileMenu() {
   const { t, toastKey } = useStore();
   const { q, setQ, menuOpen, setMenuOpen } = useUi();
-  const { isAuthed, logout } = useAuth();
+  const { isAuthed, isAdmin, logout } = useAuth();
   const goShop = useGoShop();
   const goSection = useGoSection();
   const navigate = useNavigate();
@@ -137,21 +137,23 @@ export function MobileMenu() {
           {isAuthed ? t.logout : t.login}
         </button>
 
-        <button
-          type="button"
-          onClick={() => go(isAuthed ? '/admin' : '/login')}
-          style={{
-            font: 'var(--type-meta-tight)',
-            color: 'var(--ink-700)',
-            padding: '16px 0 0',
-            background: 'none',
-            border: 0,
-            cursor: 'pointer',
-            textAlign: 'left',
-          }}
-        >
-          {t.adminView}
-        </button>
+        {isAdmin ? (
+          <button
+            type="button"
+            onClick={() => go('/admin')}
+            style={{
+              font: 'var(--type-meta-tight)',
+              color: 'var(--ink-700)',
+              padding: '16px 0 0',
+              background: 'none',
+              border: 0,
+              cursor: 'pointer',
+              textAlign: 'left',
+            }}
+          >
+            {t.adminView}
+          </button>
+        ) : null}
       </div>
     </div>
   );

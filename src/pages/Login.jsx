@@ -23,10 +23,11 @@ export function Login() {
   usePageEnter(pageRef, []);
   useEnterStagger(pageRef, '[data-login-block]', []);
 
-  const target = isAdmin || location.state?.from?.startsWith('/admin') ? location.state?.from || '/admin' : '/';
+  const requestedPath = typeof location.state?.from === 'string' ? location.state.from : '';
+  const target = requestedPath || (isAdmin ? '/admin' : '/');
 
   // Already signed in — there is nothing to log into.
-  if (isAuthed) return <Navigate to={isAdmin ? target : '/'} replace />;
+  if (isAuthed) return <Navigate to={isAdmin || !target.startsWith('/admin') ? target : '/'} replace />;
 
   const field = (value, onChange, placeholder, type, hasError, extra) => (
     <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
@@ -70,7 +71,7 @@ export function Login() {
       const result = await login(email, password);
       if (result.ok) {
         toastKey('toastLoggedIn');
-        const dest = result.user?.role === 'admin' ? target : '/';
+        const dest = result.user?.role === 'admin' || !target.startsWith('/admin') ? target : '/';
         navigate(dest, { replace: true });
         window.scrollTo(0, 0);
       } else {

@@ -18,6 +18,7 @@ import { Confirmation } from './pages/Confirmation.jsx';
 import { Track } from './pages/Track.jsx';
 import { Login } from './pages/Login.jsx';
 import { Signup } from './pages/Signup.jsx';
+import { Profile } from './pages/Profile.jsx';
 import { Admin } from './pages/Admin.jsx';
 import { PerfumeDetail } from './pages/PerfumeDetail.jsx';
 import { PaymentReturn } from './pages/PaymentReturn.jsx';
@@ -86,6 +87,14 @@ function Shell() {
           <Route path="/track" element={<Track />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
+          <Route
+            path="/profile"
+            element={
+              <RequireAuth adminOnly={false}>
+                <Profile />
+              </RequireAuth>
+            }
+          />
           <Route
             path="/admin"
             element={

@@ -9,7 +9,7 @@ import { gsap, prefersReducedMotion } from '../anim/motion.js';
 export function Header() {
   const { t, lang, setLang, isDesktop, isMobile, cartCount, toastKey } = useStore();
   const { q, setQ, menuOpen, setMenuOpen } = useUi();
-  const { isAuthed, user, logout } = useAuth();
+  const { isAuthed, isAdmin, user, logout } = useAuth();
   const goShop = useGoShop();
   const goSection = useGoSection();
   const navigate = useNavigate();
@@ -209,31 +209,29 @@ export function Header() {
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={() => navigate(isAuthed ? '/admin' : '/login')}
-            title={t.adminView}
-            aria-label={t.adminView}
-            style={{ ...iconBtn, color: isAuthed ? 'var(--ink)' : 'var(--ink-500)' }}
-          >
-            <Icon name="filter-sliders" size={24} />
-          </button>
+          {isAdmin ? (
+            <button
+              type="button"
+              onClick={() => navigate('/admin')}
+              title={t.adminView}
+              aria-label={t.adminView}
+              style={iconBtn}
+            >
+              <Icon name="filter-sliders" size={24} />
+            </button>
+          ) : null}
 
           <button
             type="button"
-            onClick={onLoginClick}
-            aria-label={isAuthed ? t.logout : t.login}
-            title={isAuthed ? `${t.loggedInAs} ${user?.email}` : t.login}
-            style={{
-              ...iconBtn,
-              alignItems: 'center',
-              gap: 8,
-              font: 'var(--type-label-sm)',
-              color: 'var(--ink)',
+            onClick={() => {
+              navigate('/profile');
+              window.scrollTo(0, 0);
             }}
+            title={t.profile}
+            aria-label={t.profile}
+            style={{ ...iconBtn, color: isAuthed ? 'var(--ink)' : 'var(--ink-500)' }}
           >
             <Icon name="account" size={24} />
-            {isDesktop ? <span>{isAuthed ? t.logout : t.login}</span> : null}
           </button>
 
           <button
@@ -269,6 +267,27 @@ export function Header() {
                 {cartCount}
               </span>
             ) : null}
+          </button>
+
+          <button
+            type="button"
+            onClick={onLoginClick}
+            aria-label={isAuthed ? t.logout : t.login}
+            title={isAuthed ? `${t.loggedInAs} ${user?.email}` : t.login}
+            style={{
+              ...iconBtn,
+              alignItems: 'center',
+              minHeight: 40,
+              padding: '8px 16px',
+              border: '1px solid var(--line)',
+              borderRadius: 'var(--radius-pill)',
+              boxSizing: 'border-box',
+              font: 'var(--type-label-sm)',
+              color: 'var(--ink)',
+              background: 'var(--white)',
+            }}
+          >
+            <span>{isAuthed ? t.logout : t.login}</span>
           </button>
         </div>
       </header>

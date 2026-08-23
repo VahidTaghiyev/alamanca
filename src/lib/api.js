@@ -1,4 +1,4 @@
-const API_BASE = '';
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 async function request(path, options = {}) {
   const { headers: extraHeaders, ...rest } = options;
@@ -43,6 +43,7 @@ export const api = {
 
   createOrder: (body) => request('/api/orders', { method: 'POST', body: JSON.stringify(body) }),
   trackOrder: (q) => request(`/api/orders/track?q=${encodeURIComponent(q)}`),
+  getMyOrders: () => request('/api/orders/mine'),
   getOrder: (id) => request(`/api/orders/${encodeURIComponent(id)}`),
   getOrders: () => request('/api/orders'),
   updateOrder: (id, body) => request(`/api/orders/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(body) }),

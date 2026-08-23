@@ -1,7 +1,7 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext.jsx';
 
-export function RequireAuth({ children }) {
+export function RequireAuth({ children, adminOnly = true }) {
   const { isAuthed, isAdmin, checking } = useAuth();
   const location = useLocation();
 
@@ -17,7 +17,7 @@ export function RequireAuth({ children }) {
     return <Navigate to="/login" replace state={{ from: `${location.pathname}${location.search}` }} />;
   }
 
-  if (!isAdmin) {
+  if (adminOnly && !isAdmin) {
     return <Navigate to="/" replace />;
   }
 

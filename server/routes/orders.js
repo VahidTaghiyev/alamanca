@@ -8,7 +8,7 @@ import {
   formatDateLabel,
   etaWindow,
 } from '../lib/db.js';
-import { requireAdmin } from '../middleware/auth.js';
+import { requireAdmin, requireAuth } from '../middleware/auth.js';
 import { createPaymentSession } from '../services/payment.js';
 import { notifyCustomer, notifyAdmin } from '../services/notifications.js';
 
@@ -47,6 +47,12 @@ router.get('/track', async (req, res) => {
 
   if (!order) return res.status(404).json({ error: 'Not found' });
   res.json(orderToClient(order));
+});
+
+router.get('/mine', requireAuth, async (req, res) => {
+  const email = req.user.email.toLowerCase();
+  const orders = await prisma.order.findMany({ orderBy: { createdAt: 'desc' } });
+  res.json(orders.filter((order) => order.email.toLowerCase() === email).map(orderToClient));
 });
 
 router.get('/:id', async (req, res) => {
