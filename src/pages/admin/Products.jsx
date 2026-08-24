@@ -34,7 +34,7 @@ const fieldBase = {
 };
 
 export function Products() {
-  const { t, lang, products, money, finalPrice, rate, isDesktop, isMobile, toastKey, saveProduct, archiveProduct } = useStore();
+  const { t, lang, products, money, finalPrice, rate, isDesktop, isMobile, toastKey, saveProduct, archiveProduct, unarchiveProduct } = useStore();
   const [formOpen, setFormOpen] = useState(false);
   const [formId, setFormId] = useState(null);
   const [form, setForm] = useState(BLANK);
@@ -43,10 +43,21 @@ export function Products() {
 
   const set = (k, v) => setForm((prev) => ({ ...prev, [k]: v }));
 
+  const scrollToForm = () => {
+    setTimeout(() => {
+      if (formRef.current) {
+        formRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }, 50);
+  };
+
   const openNew = () => {
     setForm(BLANK);
     setFormId(null);
     setFormOpen(true);
+    scrollToForm();
   };
 
   const openEdit = (p) => {
@@ -68,6 +79,7 @@ export function Products() {
     });
     setFormId(p.id);
     setFormOpen(true);
+    scrollToForm();
   };
 
   const save = async () => {
@@ -113,6 +125,13 @@ export function Products() {
     await archiveProduct(id);
     triggerPerfumeRevalidation(['/perfumes', product?.slug ? `/perfumes/${product.slug}` : null].filter(Boolean));
     toastKey('toastDeleted');
+  };
+
+  const restore = async (id) => {
+    const product = products.find((p) => p.id === id);
+    await unarchiveProduct(id);
+    triggerPerfumeRevalidation(['/perfumes', product?.slug ? `/perfumes/${product.slug}` : null].filter(Boolean));
+    toastKey('toastRestored');
   };
 
   const previewPrice = money(
@@ -438,7 +457,7 @@ export function Products() {
                   <ProductImage product={p} variant="row" />
                 </span>
                 <span style={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0 }}>
-                  <span style={{ font: 'var(--type-label-sm)' }}>{p.name}</span>
+                  <span style={{ font: 'var(--type-label-sm)', textDecoration: p.listed === false ? 'line-through' : 'none' }}>{p.name}</span>
                   <span style={{ font: 'var(--type-caption)', color: 'var(--ink-500)' }}>
                     {`${p.brand} · ${r.genderLabel}`}
                     {p.listed === false ? ` · ${t.hiddenLabel}` : ''}
@@ -480,6 +499,17 @@ export function Products() {
                   >
                     {t.apEdit}
                   </button>
+                  {p.listed === false ? (
+                    <button
+                      type="button"
+                      onClick={() => restore(p.id)}
+                      aria-label={t.apUnhide}
+                      title={t.apUnhide}
+                      style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', display: 'inline-flex', color: 'var(--ink-700)' }}
+                    >
+                      <Icon name="check" size={16} />
+                    </button>
+                  ) : null}
                   <button
                     type="button"
                     onClick={() => remove(p.id)}
@@ -529,7 +559,7 @@ export function Products() {
                 </span>
                 <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                    <span style={{ font: 'var(--type-label-sm)' }}>{p.name}</span>
+                    <span style={{ font: 'var(--type-label-sm)', textDecoration: p.listed === false ? 'line-through' : 'none' }}>{p.name}</span>
                     <span style={{ font: 'var(--type-caption)', color: 'var(--ink-500)' }}>
                       {`${p.brand} · ${p.size} · ${r.genderLabel}`}
                       {p.listed === false ? ` · ${t.hiddenLabel}` : ''}
@@ -568,6 +598,15 @@ export function Products() {
                     >
                       {t.apEdit}
                     </button>
+                    {p.listed === false ? (
+                      <button
+                        type="button"
+                        onClick={() => restore(p.id)}
+                        style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', font: 'var(--type-caption-tight)', color: 'var(--ink-700)', borderBottom: '1px solid var(--ink-300)' }}
+                      >
+                        {t.apUnhide}
+                      </button>
+                    ) : null}
                     <button
                       type="button"
                       onClick={() => remove(p.id)}

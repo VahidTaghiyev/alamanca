@@ -230,6 +230,11 @@ export function StoreProvider({ children }) {
     setCart((prev) => prev.filter((c) => c.id !== id));
   }, []);
 
+  const unarchiveProduct = useCallback(async (id) => {
+    const updated = await api.updateProduct(id, { listed: true, status: 'active' });
+    setProducts((prev) => prev.map((p) => (p.id === id ? normalizePerfumes([updated])[0] : p)));
+  }, []);
+
   const saveSettings = useCallback(async (nextRate, nextFee) => {
     const settings = await api.updateSettings({ rate: nextRate, fee: nextFee });
     setRate(settings.rate);
@@ -379,6 +384,7 @@ export function StoreProvider({ children }) {
       placeOrder,
       saveProduct,
       archiveProduct,
+      unarchiveProduct,
       saveSettings,
       updateOrder,
       loadAdminOrders,
@@ -419,6 +425,7 @@ export function StoreProvider({ children }) {
       placeOrder,
       saveProduct,
       archiveProduct,
+      unarchiveProduct,
       saveSettings,
       updateOrder,
       loadAdminOrders,
