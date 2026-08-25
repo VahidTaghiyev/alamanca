@@ -35,11 +35,16 @@ const fieldBase = {
 
 export function Products() {
   const { t, lang, products, money, finalPrice, rate, isDesktop, isMobile, toastKey, saveProduct, archiveProduct, unarchiveProduct } = useStore();
+  const [section, setSection] = useState('active');
   const [formOpen, setFormOpen] = useState(false);
   const [formId, setFormId] = useState(null);
   const [form, setForm] = useState(BLANK);
   const formRef = useRef(null);
   useOverlayEnter(formRef, formOpen);
+
+  const activeProducts = products.filter(isActivePerfume);
+  const hiddenProducts = products.filter((p) => !isActivePerfume(p));
+  const currentProducts = section === 'active' ? activeProducts : hiddenProducts;
 
   const set = (k, v) => setForm((prev) => ({ ...prev, [k]: v }));
 
@@ -54,7 +59,7 @@ export function Products() {
   };
 
   const openNew = () => {
-    setForm(BLANK);
+    setForm({ ...BLANK, listed: section === 'active' });
     setFormId(null);
     setFormOpen(true);
     scrollToForm();
@@ -120,11 +125,11 @@ export function Products() {
     toastKey('toastSaved');
   };
 
-  const remove = async (id) => {
+  const hide = async (id) => {
     const product = products.find((p) => p.id === id);
     await archiveProduct(id);
     triggerPerfumeRevalidation(['/perfumes', product?.slug ? `/perfumes/${product.slug}` : null].filter(Boolean));
-    toastKey('toastDeleted');
+    toastKey('toastHidden');
   };
 
   const restore = async (id) => {
@@ -229,9 +234,11 @@ export function Products() {
     },
   ];
 
-  const countLine = `${products.length}${lang === 'az' ? ' məhsul · ' : ' products · '}${
-    products.filter((p) => p.stock !== 'out' && isActivePerfume(p)).length
-  }${lang === 'az' ? ' mövcud' : ' in stock'}`;
+  const countLine =
+    section === 'active'
+      ? `${activeProducts.length}${lang === 'az' ? ' aktiv məhsul · ' : ' active products · '}${activeProducts.filter((p) => p.stock !== 'out').length
+      }${lang === 'az' ? ' mövcud' : ' in stock'}`
+      : `${hiddenProducts.length}${lang === 'az' ? ' gizli məhsul' : ' hidden products'}`;
 
   const cols = [t.colImage, t.colProduct, t.colSize, t.colJoma, t.colMarkup, t.colFinal, t.colStock, t.colActions].map(
     (label, i) => ({ label, align: i >= 3 && i <= 5 ? 'right' : i === 6 ? 'center' : 'left' }),
@@ -256,9 +263,25 @@ export function Products() {
           <span style={{ font: 'var(--type-heading-20)' }}>{t.apTitle}</span>
           <span style={{ font: 'var(--type-caption)', color: 'var(--ink-500)' }}>{countLine}</span>
         </div>
-        <PillButton size="md" onClick={openNew}>
-          {t.apAdd}
-        </PillButton>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <PillButton
+            size="md"
+            tone={section === 'active' ? 'primary' : 'secondary'}
+            onClick={() => setSection('active')}
+          >
+            {t.apActiveTab} ({activeProducts.length})
+          </PillButton>
+          <PillButton
+            size="md"
+            tone={section === 'hidden' ? 'primary' : 'secondary'}
+            onClick={() => setSection('hidden')}
+          >
+            {t.apHiddenTab} ({hiddenProducts.length})
+          </PillButton>
+          <PillButton size="md" onClick={openNew}>
+            {t.apAdd}
+          </PillButton>
+        </div>
       </div>
 
       {formOpen ? (
@@ -391,9 +414,8 @@ export function Products() {
           >
             <span style={{ font: 'var(--type-meta-tight)', color: 'var(--ink-700)' }}>
               {form.usd
-                ? `$${form.usd} × ${Number(rate).toFixed(2)}${
-                    form.mType === 'flat' ? ` + ${form.mVal} ₼` : ` + ${form.mVal}%`
-                  } = ${previewPrice}`
+                ? `$${form.usd} × ${Number(rate).toFixed(2)}${form.mType === 'flat' ? ` + ${form.mVal} ₼` : ` + ${form.mVal}%`
+                } = ${previewPrice}`
                 : ''}
             </span>
             <div style={{ display: 'flex', gap: 10 }}>
@@ -408,7 +430,7 @@ export function Products() {
         </div>
       ) : null}
 
-      {isDesktop ? (
+      {isDesktop && currentProducts.length > 0 ? (
         <div style={{ borderRadius: 'var(--radius-card)', boxShadow: 'var(--ring-card)', overflow: 'hidden' }}>
           <div style={{ display: 'grid', gridTemplateColumns: grid, gap: 12, padding: '14px 20px', background: 'var(--surface-subtle)' }}>
             {cols.map((c, i) => (
@@ -426,7 +448,7 @@ export function Products() {
               </span>
             ))}
           </div>
-          {products.map((p) => {
+          {currentProducts.map((p) => {
             const r = rowOf(p);
             return (
               <div
@@ -438,7 +460,7 @@ export function Products() {
                   padding: '14px 20px',
                   alignItems: 'center',
                   borderTop: '1px solid var(--line)',
-                  opacity: p.listed === false ? 0.55 : 1,
+                  opacity: p.listed === false ? 0.7 : 1,
                 }}
               >
                 <span
@@ -457,7 +479,7 @@ export function Products() {
                   <ProductImage product={p} variant="row" />
                 </span>
                 <span style={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0 }}>
-                  <span style={{ font: 'var(--type-label-sm)', textDecoration: p.listed === false ? 'line-through' : 'none' }}>{p.name}</span>
+                  <span style={{ font: 'var(--type-label-sm)' }}>{p.name}</span>
                   <span style={{ font: 'var(--type-caption)', color: 'var(--ink-500)' }}>
                     {`${p.brand} · ${r.genderLabel}`}
                     {p.listed === false ? ` · ${t.hiddenLabel}` : ''}
@@ -483,7 +505,7 @@ export function Products() {
                     {r.stockLabel}
                   </span>
                 </span>
-                <span style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
+                <span style={{ display: 'flex', gap: 12, justifyContent: 'flex-end', alignItems: 'center' }}>
                   <button
                     type="button"
                     onClick={() => openEdit(p)}
@@ -499,25 +521,47 @@ export function Products() {
                   >
                     {t.apEdit}
                   </button>
-                  {p.listed === false ? (
+                  {isActivePerfume(p) ? (
+                    <button
+                      type="button"
+                      onClick={() => hide(p.id)}
+                      aria-label={t.apHide}
+                      title={t.apHide}
+                      style={{
+                        background: 'none',
+                        border: 0,
+                        padding: 0,
+                        cursor: 'pointer',
+                        font: 'var(--type-caption-tight)',
+                        color: 'var(--sale)',
+                        borderBottom: '1px solid var(--sale-tint)',
+                      }}
+                    >
+                      {t.apHide}
+                    </button>
+                  ) : (
                     <button
                       type="button"
                       onClick={() => restore(p.id)}
                       aria-label={t.apUnhide}
                       title={t.apUnhide}
-                      style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', display: 'inline-flex', color: 'var(--ink-700)' }}
+                      style={{
+                        background: 'none',
+                        border: 0,
+                        padding: 0,
+                        cursor: 'pointer',
+                        font: 'var(--type-caption-tight)',
+                        color: 'var(--ink-700)',
+                        borderBottom: '1px solid var(--ink-300)',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 4,
+                      }}
                     >
-                      <Icon name="check" size={16} />
+                      <Icon name="check" size={14} />
+                      {t.apUnhide}
                     </button>
-                  ) : null}
-                  <button
-                    type="button"
-                    onClick={() => remove(p.id)}
-                    aria-label={t.apDelete}
-                    style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', display: 'inline-flex', color: 'var(--sale)' }}
-                  >
-                    <Icon name="trash" size={16} />
-                  </button>
+                  )}
                 </span>
               </div>
             );
@@ -525,9 +569,9 @@ export function Products() {
         </div>
       ) : null}
 
-      {isMobile ? (
+      {isMobile && currentProducts.length > 0 ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {products.map((p) => {
+          {currentProducts.map((p) => {
             const r = rowOf(p);
             return (
               <div
@@ -538,7 +582,7 @@ export function Products() {
                   padding: 16,
                   display: 'flex',
                   gap: 14,
-                  opacity: p.listed === false ? 0.55 : 1,
+                  opacity: p.listed === false ? 0.7 : 1,
                 }}
               >
                 <span
@@ -559,7 +603,7 @@ export function Products() {
                 </span>
                 <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                    <span style={{ font: 'var(--type-label-sm)', textDecoration: p.listed === false ? 'line-through' : 'none' }}>{p.name}</span>
+                    <span style={{ font: 'var(--type-label-sm)' }}>{p.name}</span>
                     <span style={{ font: 'var(--type-caption)', color: 'var(--ink-500)' }}>
                       {`${p.brand} · ${p.size} · ${r.genderLabel}`}
                       {p.listed === false ? ` · ${t.hiddenLabel}` : ''}
@@ -598,22 +642,43 @@ export function Products() {
                     >
                       {t.apEdit}
                     </button>
-                    {p.listed === false ? (
+                    {isActivePerfume(p) ? (
+                      <button
+                        type="button"
+                        onClick={() => hide(p.id)}
+                        style={{
+                          background: 'none',
+                          border: 0,
+                          padding: 0,
+                          cursor: 'pointer',
+                          font: 'var(--type-caption-tight)',
+                          color: 'var(--sale)',
+                          borderBottom: '1px solid var(--sale-tint)',
+                        }}
+                      >
+                        {t.apHide}
+                      </button>
+                    ) : (
                       <button
                         type="button"
                         onClick={() => restore(p.id)}
-                        style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', font: 'var(--type-caption-tight)', color: 'var(--ink-700)', borderBottom: '1px solid var(--ink-300)' }}
+                        style={{
+                          background: 'none',
+                          border: 0,
+                          padding: 0,
+                          cursor: 'pointer',
+                          font: 'var(--type-caption-tight)',
+                          color: 'var(--ink-700)',
+                          borderBottom: '1px solid var(--ink-300)',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 4,
+                        }}
                       >
+                        <Icon name="check" size={14} />
                         {t.apUnhide}
                       </button>
-                    ) : null}
-                    <button
-                      type="button"
-                      onClick={() => remove(p.id)}
-                      style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', font: 'var(--type-caption-tight)', color: 'var(--sale)' }}
-                    >
-                      {t.apDelete}
-                    </button>
+                    )}
                   </div>
                 </div>
               </div>
@@ -622,7 +687,7 @@ export function Products() {
         </div>
       ) : null}
 
-      {products.length === 0 ? (
+      {currentProducts.length === 0 ? (
         <div
           style={{
             borderRadius: 'var(--radius-card)',
@@ -635,8 +700,12 @@ export function Products() {
             alignItems: 'center',
           }}
         >
-          <span style={{ font: 'var(--type-heading-20)' }}>{t.apEmptyT}</span>
-          <span style={{ font: 'var(--type-meta)', color: 'var(--ink-700)' }}>{t.apEmptyD}</span>
+          <span style={{ font: 'var(--type-heading-20)' }}>
+            {section === 'active' ? t.apEmptyActiveT : t.apEmptyHiddenT}
+          </span>
+          <span style={{ font: 'var(--type-meta)', color: 'var(--ink-700)' }}>
+            {section === 'active' ? t.apEmptyActiveD : t.apEmptyHiddenD}
+          </span>
         </div>
       ) : null}
     </div>
