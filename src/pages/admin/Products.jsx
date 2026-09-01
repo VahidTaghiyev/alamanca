@@ -34,10 +34,11 @@ const fieldBase = {
 };
 
 export function Products() {
-  const { t, lang, products, money, finalPrice, rate, isDesktop, isMobile, toastKey, saveProduct, archiveProduct, unarchiveProduct } = useStore();
+  const { t, lang, products, money, finalPrice, rate, isDesktop, isMobile, toastKey, saveProduct, archiveProduct, unarchiveProduct, syncCatalog } = useStore();
   const [section, setSection] = useState('active');
   const [formOpen, setFormOpen] = useState(false);
   const [formId, setFormId] = useState(null);
+  const [isSyncing, setIsSyncing] = useState(false);
   const [form, setForm] = useState(BLANK);
   const formRef = useRef(null);
   useOverlayEnter(formRef, formOpen);
@@ -277,6 +278,19 @@ export function Products() {
             onClick={() => setSection('hidden')}
           >
             {t.apHiddenTab} ({hiddenProducts.length})
+          </PillButton>
+          <PillButton size="md" onClick={async () => {
+            setIsSyncing(true);
+            try {
+              const res = await syncCatalog();
+              toastKey('toastSettings'); // we can use generic success toast or alert
+              alert(`Sync complete! Added: ${res.added}, Updated: ${res.updated}`);
+            } catch (err) {
+              alert('Sync failed: ' + err.message);
+            }
+            setIsSyncing(false);
+          }} disabled={isSyncing}>
+            {isSyncing ? 'Syncing...' : 'Add/Update Fragrances'}
           </PillButton>
           <PillButton size="md" onClick={openNew}>
             {t.apAdd}

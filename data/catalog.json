@@ -1,0 +1,3371 @@
+{
+  "count": 198,
+  "products": [
+    {
+      "sku": "FA-FRENCH-AVENUE-LIQUID-S",
+      "brand": "FRENCH AVENUE",
+      "name": "French Avenue Liquid Brun",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 80.0,
+        "discount_pct": 0.68,
+        "sale_price": 35.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 25.99,
+        "final_price": 25.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "AP-MARWA-S",
+      "brand": "ARABIYAT PRESTIGE",
+      "name": "Marwa",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 70.0,
+        "discount_pct": 0.5,
+        "sale_price": 44.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 34.99,
+        "final_price": 34.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "YSL-Y-S",
+      "brand": "YVES SAINT LAURENT",
+      "name": "Y",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 165.0,
+        "discount_pct": 0.39,
+        "sale_price": 124.99,
+        "coupon": "20% coupon",
+        "price_after_coupon": 99.99,
+        "final_price": 99.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "R-HAWAS-ICE-EAU-DE-PER-S",
+      "brand": "RASASI",
+      "name": "Hawas Ice Eau De Perfume",
+      "variant": "Standard",
+      "type": null,
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 138.0,
+        "discount_pct": 0.78,
+        "sale_price": 29.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 29.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "P-PARADIGME-S",
+      "brand": "PRADA",
+      "name": "Paradigme",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 170.0,
+        "discount_pct": 0.33,
+        "sale_price": 142.49,
+        "coupon": "20% coupon",
+        "price_after_coupon": 113.99,
+        "final_price": 113.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "X-1861-NAXOS-S",
+      "brand": "XERJOFF",
+      "name": "1861 Naxos",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 290.0,
+        "discount_pct": 0.43,
+        "sale_price": 207.44,
+        "coupon": "20% coupon",
+        "price_after_coupon": 165.95,
+        "final_price": 165.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "VG-UOMO-BORN-IN-ROMA-IN-S",
+      "brand": "VALENTINO GARAVANI",
+      "name": "Uomo Born In Roma Intense",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 160.0,
+        "discount_pct": 0.29,
+        "sale_price": 141.3,
+        "coupon": "20% coupon",
+        "price_after_coupon": 113.04,
+        "final_price": 113.04
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "A-SUPREMACY-COLLECTORS-S",
+      "brand": "AFNAN",
+      "name": "Supremacy Collector's Edition",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 95.0,
+        "discount_pct": 0.42,
+        "sale_price": 64.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 54.99,
+        "final_price": 54.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "X-V-ERBA-PURA-S",
+      "brand": "XERJOFF",
+      "name": "V Erba Pura",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 390.0,
+        "discount_pct": 0.6,
+        "sale_price": 196.19,
+        "coupon": "20% coupon",
+        "price_after_coupon": 156.95,
+        "final_price": 156.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "YSL-MYSLF-LE-PARFUM-S",
+      "brand": "YVES SAINT LAURENT",
+      "name": "Myslf Le Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 196.0,
+        "discount_pct": 0.38,
+        "sale_price": 150.8,
+        "coupon": "20% coupon",
+        "price_after_coupon": 120.64,
+        "final_price": 120.64
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "BP-IMPADIA-S",
+      "brand": "BDK PARFUMS",
+      "name": "Impadia",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 290.0,
+        "discount_pct": 0.25,
+        "sale_price": 217.5,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 217.5
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "C-AVENTUS-S",
+      "brand": "CREED",
+      "name": "Aventus",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 510.0,
+        "discount_pct": 0.39,
+        "sale_price": 360.0,
+        "coupon": "$50.00 coupon",
+        "price_after_coupon": 310.0,
+        "final_price": 310.0
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "A-THE-MOST-WANTED-PARF-S",
+      "brand": "AZZARO",
+      "name": "The Most Wanted Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 145.0,
+        "discount_pct": 0.52,
+        "sale_price": 87.49,
+        "coupon": "20% coupon",
+        "price_after_coupon": 69.99,
+        "final_price": 69.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MA-VANGUARD-S",
+      "brand": "MAISON ASRAR",
+      "name": "Vanguard",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 60.0,
+        "discount_pct": 0.25,
+        "sale_price": 54.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 44.99,
+        "final_price": 44.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "D&G-THE-ONE-MEN-S",
+      "brand": "DOLCE & GABBANA",
+      "name": "The One Men",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 195.0,
+        "discount_pct": 0.72,
+        "sale_price": 64.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 54.99,
+        "final_price": 54.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "YSL-MYSLF-S",
+      "brand": "YVES SAINT LAURENT",
+      "name": "Myslf",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 165.0,
+        "discount_pct": 0.39,
+        "sale_price": 124.98,
+        "coupon": "20% coupon",
+        "price_after_coupon": 99.98,
+        "final_price": 99.98
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "C-ABSOLU-AVENTUS-S",
+      "brand": "CREED",
+      "name": "Absolu Aventus",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 610.0,
+        "discount_pct": 0.31,
+        "sale_price": 471.9,
+        "coupon": "11% coupon",
+        "price_after_coupon": 419.99,
+        "final_price": 419.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "BP-GRIS-CHARNEL-S",
+      "brand": "BDK PARFUMS",
+      "name": "Gris Charnel",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 290.0,
+        "discount_pct": 0.25,
+        "sale_price": 217.5,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 217.5
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MA-LEGACY-S",
+      "brand": "MAISON ASRAR",
+      "name": "Legacy",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 60.0,
+        "discount_pct": 0.25,
+        "sale_price": 54.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 44.99,
+        "final_price": 44.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "N-HACIVAT-S",
+      "brand": "NISHANE",
+      "name": "Hacivat",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 395.0,
+        "discount_pct": 0.55,
+        "sale_price": 223.69,
+        "coupon": "20% coupon",
+        "price_after_coupon": 178.95,
+        "final_price": 178.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "A-THE-MOST-WANTED-S",
+      "brand": "AZZARO",
+      "name": "The Most Wanted",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 135.0,
+        "discount_pct": 0.5,
+        "sale_price": 84.81,
+        "coupon": "20% coupon",
+        "price_after_coupon": 67.85,
+        "final_price": 67.85
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MG-QUEENING-S",
+      "brand": "MIND GAMES",
+      "name": "Queening",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 395.0,
+        "discount_pct": 0.36,
+        "sale_price": 317.44,
+        "coupon": "20% coupon",
+        "price_after_coupon": 253.95,
+        "final_price": 253.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "JPG-LE-MALE-ELIXIR-PARFU-S",
+      "brand": "JEAN PAUL GAULTIER",
+      "name": "Le Male Elixir Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 178.0,
+        "discount_pct": 0.44,
+        "sale_price": 124.98,
+        "coupon": "20% coupon",
+        "price_after_coupon": 99.98,
+        "final_price": 99.98
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "M-ARABIANS-TONKA-S",
+      "brand": "MONTALE",
+      "name": "Arabians Tonka",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 190.0,
+        "discount_pct": 0.5,
+        "sale_price": 135.7,
+        "coupon": "30% coupon",
+        "price_after_coupon": 94.99,
+        "final_price": 94.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MG-FRENCH-DEFENSE-S",
+      "brand": "MIND GAMES",
+      "name": "French Defense",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 395.0,
+        "discount_pct": 0.36,
+        "sale_price": 317.44,
+        "coupon": "20% coupon",
+        "price_after_coupon": 253.95,
+        "final_price": 253.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "X-TORINO21-S",
+      "brand": "XERJOFF",
+      "name": "Torino21",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 345.0,
+        "discount_pct": 0.46,
+        "sale_price": 232.44,
+        "coupon": "20% coupon",
+        "price_after_coupon": 185.95,
+        "final_price": 185.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "GA-EMPORIO-ARMANI-STRON-S",
+      "brand": "GIORGIO ARMANI",
+      "name": "Emporio Armani Stronger With You Intensely",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 130.0,
+        "discount_pct": 0.28,
+        "sale_price": 116.38,
+        "coupon": "20% coupon",
+        "price_after_coupon": 93.1,
+        "final_price": 93.1
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MG-BLOCKADE-S",
+      "brand": "MIND GAMES",
+      "name": "Blockade",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 395.0,
+        "discount_pct": 0.36,
+        "sale_price": 317.44,
+        "coupon": "20% coupon",
+        "price_after_coupon": 253.95,
+        "final_price": 253.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "JPG-LE-MALE-LE-PARFUM-S",
+      "brand": "JEAN PAUL GAULTIER",
+      "name": "Le Male Le Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 146.0,
+        "discount_pct": 0.35,
+        "sale_price": 118.56,
+        "coupon": "20% coupon",
+        "price_after_coupon": 94.85,
+        "final_price": 94.85
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "VG-UOMO-BORN-IN-ROMA-CO-S",
+      "brand": "VALENTINO GARAVANI",
+      "name": "Uomo Born In Roma Coral Fantasy",
+      "variant": "Standard",
+      "type": "EDT",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 136.0,
+        "discount_pct": 0.3,
+        "sale_price": 94.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 94.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "TF-OUD-WOOD-S",
+      "brand": "TOM FORD",
+      "name": "Oud Wood",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 445.0,
+        "discount_pct": 0.47,
+        "sale_price": 297.05,
+        "coupon": "20% coupon",
+        "price_after_coupon": 237.64,
+        "final_price": 237.64
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "TF-NOIR-EXTREME-S",
+      "brand": "TOM FORD",
+      "name": "Noir Extreme",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 240.0,
+        "discount_pct": 0.5,
+        "sale_price": 148.69,
+        "coupon": "20% coupon",
+        "price_after_coupon": 118.95,
+        "final_price": 118.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "B-MOJAVE-GHOST-S",
+      "brand": "BYREDO",
+      "name": "Mojave Ghost",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 330.0,
+        "discount_pct": 0.34,
+        "sale_price": 273.43,
+        "coupon": "20% coupon",
+        "price_after_coupon": 218.74,
+        "final_price": 218.74
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MM-REPLICA-S",
+      "brand": "MAISON MARGIELA",
+      "name": "Replica",
+      "variant": "Standard",
+      "type": "EDT",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 165.0,
+        "discount_pct": 0.54,
+        "sale_price": 94.98,
+        "coupon": "20% coupon",
+        "price_after_coupon": 75.98,
+        "final_price": 75.98
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "C-VIRGIN-ISLAND-WATER-S",
+      "brand": "CREED",
+      "name": "Virgin Island Water",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 490.0,
+        "discount_pct": 0.43,
+        "sale_price": 349.94,
+        "coupon": "20% coupon",
+        "price_after_coupon": 279.95,
+        "final_price": 279.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "A-CLUB-DE-NUIT-INTENSE-S",
+      "brand": "ARMAF",
+      "name": "Club De Nuit Intense",
+      "variant": "Standard",
+      "type": "EDT",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 95.0,
+        "discount_pct": 0.72,
+        "sale_price": 26.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 26.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "YSL-Y-2PCS-S",
+      "brand": "YVES SAINT LAURENT",
+      "name": "Y 2pcs",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 160.0,
+        "discount_pct": 0.38,
+        "sale_price": 124.68,
+        "coupon": "20% coupon",
+        "price_after_coupon": 99.74,
+        "final_price": 99.74
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MM-REPLICA-JAZZ-CLUB-S",
+      "brand": "MAISON MARGIELA",
+      "name": "Replica Jazz Club",
+      "variant": "Standard",
+      "type": "EDT",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 170.0,
+        "discount_pct": 0.47,
+        "sale_price": 112.8,
+        "coupon": "20% coupon",
+        "price_after_coupon": 90.24,
+        "final_price": 90.24
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "HB-BOTTLED-ABSOLU-PARFU-S",
+      "brand": "HUGO BOSS",
+      "name": "Bottled Absolu Parfum Intense",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 158.0,
+        "discount_pct": 0.24,
+        "sale_price": 119.89,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 119.89
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "VG-DONNA-BORN-IN-ROMA-S",
+      "brand": "VALENTINO GARAVANI",
+      "name": "Donna Born In Roma",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 180.0,
+        "discount_pct": 0.36,
+        "sale_price": 114.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 114.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "BP-GRIS-CHARNEL-S",
+      "brand": "BDK PARFUMS",
+      "name": "Gris Charnel",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 360.0,
+        "discount_pct": 0.25,
+        "sale_price": 270.0,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 270.0
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "JPG-LE-BEAU-PARADISE-GAR-S",
+      "brand": "JEAN PAUL GAULTIER",
+      "name": "Le Beau Paradise Garden",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 180.0,
+        "discount_pct": 0.49,
+        "sale_price": 115.09,
+        "coupon": "20% coupon",
+        "price_after_coupon": 92.07,
+        "final_price": 92.07
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MA-REGENT-ROYAL-S",
+      "brand": "MAISON ASRAR",
+      "name": "Regent Royal",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 55.0,
+        "discount_pct": 0.27,
+        "sale_price": 49.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 39.99,
+        "final_price": 39.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "R-RAYHAAN-AZUL-S",
+      "brand": "RAYHAAN",
+      "name": "Rayhaan Azul",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": null,
+        "discount_pct": 0.25,
+        "sale_price": 39.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 29.99,
+        "final_price": 29.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "D-CHRISTIAN-DIOR-MENS--S",
+      "brand": "DIOR",
+      "name": "Christian Dior Men's Sauvage Elixir",
+      "variant": "Standard",
+      "type": null,
+      "pricing": {
+        "currency": "USD",
+        "retail_price": null,
+        "discount_pct": 0.3,
+        "sale_price": 311.77,
+        "coupon": "30% coupon",
+        "price_after_coupon": 218.24,
+        "final_price": 218.24
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "YSL-LIBRE-INTENSE-S",
+      "brand": "YVES SAINT LAURENT",
+      "name": "Libre Intense",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 185.0,
+        "discount_pct": 0.32,
+        "sale_price": 157.61,
+        "coupon": "20% coupon",
+        "price_after_coupon": 126.09,
+        "final_price": 126.09
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "FW-LIQUID-BRUN-LIMITED--S",
+      "brand": "FRAGRANCE WORLD",
+      "name": "Liquid Brun Limited Edition",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 120.0,
+        "discount_pct": 0.63,
+        "sale_price": 69.99,
+        "coupon": "$25.00 coupon",
+        "price_after_coupon": 44.99,
+        "final_price": 44.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "R-OBSIDIAN-S",
+      "brand": "RAYHAAN",
+      "name": "Obsidian",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": null,
+        "discount_pct": 0.25,
+        "sale_price": 39.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 29.99,
+        "final_price": 29.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "N-WULONG-CHA-S",
+      "brand": "NISHANE",
+      "name": "Wulong Cha",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 350.0,
+        "discount_pct": 0.51,
+        "sale_price": 169.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 169.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "R-WOLF-S",
+      "brand": "RAYHAAN",
+      "name": "Wolf",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 50.0,
+        "discount_pct": 0.3,
+        "sale_price": 44.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 34.99,
+        "final_price": 34.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "TT-KIRKE-S",
+      "brand": "TIZIANA TERENZI",
+      "name": "Kirke",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 295.0,
+        "discount_pct": 0.66,
+        "sale_price": 142.83,
+        "coupon": "30% coupon",
+        "price_after_coupon": 99.98,
+        "final_price": 99.98
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "YSL-MYSLF-S",
+      "brand": "YVES SAINT LAURENT",
+      "name": "Myslf",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 136.0,
+        "discount_pct": 0.43,
+        "sale_price": 96.19,
+        "coupon": "20% coupon",
+        "price_after_coupon": 76.95,
+        "final_price": 76.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "TF-OMBRE-LEATHER-PARFUM-S",
+      "brand": "TOM FORD",
+      "name": "Ombre Leather Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 300.0,
+        "discount_pct": 0.45,
+        "sale_price": 206.19,
+        "coupon": "20% coupon",
+        "price_after_coupon": 164.95,
+        "final_price": 164.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "JM-GAME-OF-SPADES-WILDC-S",
+      "brand": "JO MILANO",
+      "name": "Game Of Spades Wildcard Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 220.0,
+        "discount_pct": 0.7,
+        "sale_price": 64.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 64.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "X-TORINO21-S",
+      "brand": "XERJOFF",
+      "name": "Torino21",
+      "variant": "Standard",
+      "type": "Eau De Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 220.0,
+        "discount_pct": 0.46,
+        "sale_price": 147.44,
+        "coupon": "20% coupon",
+        "price_after_coupon": 117.95,
+        "final_price": 117.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "A-CLUB-DE-NUIT-INTENSE-S",
+      "brand": "ARMAF",
+      "name": "Club De Nuit Intense Limited Edition Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 124.99,
+        "discount_pct": 0.52,
+        "sale_price": 59.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 59.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "R-TERRA-S",
+      "brand": "RAYHAAN",
+      "name": "Terra",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": null,
+        "discount_pct": 0.23,
+        "sale_price": 42.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 32.99,
+        "final_price": 32.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "M-EXPLORER-S",
+      "brand": "MONTBLANC",
+      "name": "Explorer",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 136.0,
+        "discount_pct": 0.6,
+        "sale_price": 54.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 54.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "N-HUNDRED-SILENT-WAYS-S",
+      "brand": "NISHANE",
+      "name": "Hundred Silent Ways",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 380.0,
+        "discount_pct": 0.51,
+        "sale_price": 231.19,
+        "coupon": "20% coupon",
+        "price_after_coupon": 184.95,
+        "final_price": 184.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "V-EROS-S",
+      "brand": "VERSACE",
+      "name": "Eros",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 130.0,
+        "discount_pct": 0.5,
+        "sale_price": 80.74,
+        "coupon": "20% coupon",
+        "price_after_coupon": 64.59,
+        "final_price": 64.59
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "FA-VULCAN-FEU-S",
+      "brand": "FRENCH AVENUE",
+      "name": "Vulcan Feu",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 80.0,
+        "discount_pct": 0.5,
+        "sale_price": 39.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 39.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "R-HAWAS-HIGHNESS-S",
+      "brand": "RASASI",
+      "name": "Hawas Highness",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 69.99,
+        "discount_pct": 0.36,
+        "sale_price": 44.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 44.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "GA-ACQUA-DI-GIO-PROFOND-S",
+      "brand": "GIORGIO ARMANI",
+      "name": "Acqua di Gio Profondo",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 140.0,
+        "discount_pct": 0.32,
+        "sale_price": 118.74,
+        "coupon": "20% coupon",
+        "price_after_coupon": 94.99,
+        "final_price": 94.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "X-ERBA-PURA-S",
+      "brand": "XERJOFF",
+      "name": "Erba Pura",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 275.0,
+        "discount_pct": 0.65,
+        "sale_price": 119.94,
+        "coupon": "20% coupon",
+        "price_after_coupon": 95.95,
+        "final_price": 95.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "R-PACIFIC-AURA-S",
+      "brand": "RAYHAAN",
+      "name": "Pacific Aura",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": null,
+        "discount_pct": 0.29,
+        "sale_price": 34.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 24.99,
+        "final_price": 24.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "PR-INVICTUS-VICTORY-ELI-S",
+      "brand": "PACO RABANNE",
+      "name": "Invictus Victory Elixir Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 176.0,
+        "discount_pct": 0.47,
+        "sale_price": 116.24,
+        "coupon": "20% coupon",
+        "price_after_coupon": 92.99,
+        "final_price": 92.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "TF-EAU-DOMBRE-LEATHER-S",
+      "brand": "TOM FORD",
+      "name": "Eau D'Ombre Leather",
+      "variant": "Standard",
+      "type": "EDT",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 200.0,
+        "discount_pct": 0.48,
+        "sale_price": 131.19,
+        "coupon": "20% coupon",
+        "price_after_coupon": 104.95,
+        "final_price": 104.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "C-CREED-SILVER-MOUNTAI-T",
+      "brand": "CREED",
+      "name": "Creed Silver Mountain Water",
+      "variant": "Tester",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 490.0,
+        "discount_pct": 0.5,
+        "sale_price": 244.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 244.99
+      },
+      "is_tester": true
+    },
+    {
+      "sku": "C-AVENTUS-T",
+      "brand": "CREED",
+      "name": "Aventus",
+      "variant": "Tester",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 460.0,
+        "discount_pct": 0.57,
+        "sale_price": 244.94,
+        "coupon": "20% coupon",
+        "price_after_coupon": 195.95,
+        "final_price": 195.95
+      },
+      "is_tester": true
+    },
+    {
+      "sku": "JPG-LE-BEAU-LE-PARFUM-S",
+      "brand": "JEAN PAUL GAULTIER",
+      "name": "Le Beau Le Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 169.0,
+        "discount_pct": 0.26,
+        "sale_price": 124.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 124.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MG-JADOUBE-S",
+      "brand": "MIND GAMES",
+      "name": "J\u2019Adoube",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 395.0,
+        "discount_pct": 0.36,
+        "sale_price": 317.44,
+        "coupon": "20% coupon",
+        "price_after_coupon": 253.95,
+        "final_price": 253.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "RP-ELYSIUM-S",
+      "brand": "ROJA PARFUMS",
+      "name": "Elysium",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 380.0,
+        "discount_pct": 0.55,
+        "sale_price": 213.69,
+        "coupon": "20% coupon",
+        "price_after_coupon": 170.95,
+        "final_price": 170.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "N-ANI-S",
+      "brand": "NISHANE",
+      "name": "Ani",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 390.0,
+        "discount_pct": 0.55,
+        "sale_price": 218.69,
+        "coupon": "20% coupon",
+        "price_after_coupon": 174.95,
+        "final_price": 174.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "TF-OUD-WOOD-S",
+      "brand": "TOM FORD",
+      "name": "Oud Wood",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 295.0,
+        "discount_pct": 0.48,
+        "sale_price": 192.98,
+        "coupon": "20% coupon",
+        "price_after_coupon": 154.38,
+        "final_price": 154.38
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "LP-SUMMER-HAMMER-S",
+      "brand": "LORENZO PAZZAGLIA",
+      "name": "Summer Hammer",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 175.0,
+        "discount_pct": 0.28,
+        "sale_price": 156.93,
+        "coupon": "20% coupon",
+        "price_after_coupon": 125.54,
+        "final_price": 125.54
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "N-HACIVAT-S",
+      "brand": "NISHANE",
+      "name": "Hacivat",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 290.0,
+        "discount_pct": 0.62,
+        "sale_price": 139.49,
+        "coupon": "20% coupon",
+        "price_after_coupon": 111.59,
+        "final_price": 111.59
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "YSL-LIBRE-S",
+      "brand": "YVES SAINT LAURENT",
+      "name": "Libre",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 180.0,
+        "discount_pct": 0.35,
+        "sale_price": 145.3,
+        "coupon": "20% coupon",
+        "price_after_coupon": 116.24,
+        "final_price": 116.24
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "P-PARADOXE-INTENSE-S",
+      "brand": "PRADA",
+      "name": "Paradoxe Intense",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 185.0,
+        "discount_pct": 0.3,
+        "sale_price": 129.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 129.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "M-EXPLORER-EXTREME-PAR-S",
+      "brand": "MONTBLANC",
+      "name": "Explorer Extreme Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 146.0,
+        "discount_pct": 0.46,
+        "sale_price": 88.75,
+        "coupon": "11% coupon",
+        "price_after_coupon": 78.99,
+        "final_price": 78.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "K-ANGELS-SHARE-S",
+      "brand": "KILIAN",
+      "name": "Angel's Share",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 415.0,
+        "discount_pct": 0.33,
+        "sale_price": 299.99,
+        "coupon": "$20.00 coupon",
+        "price_after_coupon": 279.99,
+        "final_price": 279.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "TF-OMBRE-LEATHER-S",
+      "brand": "TOM FORD",
+      "name": "Ombre Leather",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 275.0,
+        "discount_pct": 0.36,
+        "sale_price": 218.74,
+        "coupon": "20% coupon",
+        "price_after_coupon": 174.99,
+        "final_price": 174.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "A-CLUB-DE-NUIT-INTENSE-S",
+      "brand": "ARMAF",
+      "name": "Club De Nuit Intense",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 200.0,
+        "discount_pct": 0.78,
+        "sale_price": 44.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 44.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MG-ROSE-ABSOLUTE-PRODIG-S",
+      "brand": "MIND GAMES",
+      "name": "Rose Absolute Prodigy Patchouli",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 475.0,
+        "discount_pct": 0.36,
+        "sale_price": 382.44,
+        "coupon": "20% coupon",
+        "price_after_coupon": 305.95,
+        "final_price": 305.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "R-HAWAS-KOBRA-S",
+      "brand": "RASASI",
+      "name": "Hawas Kobra",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 110.0,
+        "discount_pct": 0.68,
+        "sale_price": 34.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 34.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "X-1861-RENAISSANCE-S",
+      "brand": "XERJOFF",
+      "name": "1861 Renaissance",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 290.0,
+        "discount_pct": 0.45,
+        "sale_price": 199.94,
+        "coupon": "20% coupon",
+        "price_after_coupon": 159.95,
+        "final_price": 159.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "JM-GAME-OF-SPADES-BLUFF-S",
+      "brand": "JO MILANO",
+      "name": "Game of Spades Bluff",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": null,
+        "discount_pct": null,
+        "sale_price": 79.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 79.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "D-FLEUR-DE-PEAU-S",
+      "brand": "DIPTYQUE",
+      "name": "Fleur De Peau",
+      "variant": "Standard",
+      "type": "Eau De Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 260.0,
+        "discount_pct": 0.23,
+        "sale_price": 199.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 199.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "R-HAWAS-FIRE-S",
+      "brand": "RASASI",
+      "name": "Hawas Fire",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 95.0,
+        "discount_pct": 0.61,
+        "sale_price": 36.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 36.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MAB-GANYMEDE-S",
+      "brand": "MARC ANTOINE BARROIS",
+      "name": "Ganymede",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": null,
+        "discount_pct": 0.3,
+        "sale_price": 346.06,
+        "coupon": "30% coupon",
+        "price_after_coupon": 242.24,
+        "final_price": 242.24
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "C-GREEN-IRISH-TWEED-S",
+      "brand": "CREED",
+      "name": "Green Irish Tweed",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 490.0,
+        "discount_pct": 0.39,
+        "sale_price": 299.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 299.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "V-EROS-S",
+      "brand": "VERSACE",
+      "name": "Eros",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 150.0,
+        "discount_pct": 0.44,
+        "sale_price": 104.99,
+        "coupon": "20% coupon",
+        "price_after_coupon": 83.99,
+        "final_price": 83.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "V-DYLAN-BLUE-S",
+      "brand": "VERSACE",
+      "name": "Dylan Blue",
+      "variant": "Standard",
+      "type": "EDT",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 120.0,
+        "discount_pct": 0.53,
+        "sale_price": 71.24,
+        "coupon": "20% coupon",
+        "price_after_coupon": 56.99,
+        "final_price": 56.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MM-REPLICA-LAZY-SUNDAY--S",
+      "brand": "MAISON MARGIELA",
+      "name": "Replica Lazy Sunday Morning",
+      "variant": "Standard",
+      "type": "EDT",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 165.0,
+        "discount_pct": 0.52,
+        "sale_price": 98.43,
+        "coupon": "20% coupon",
+        "price_after_coupon": 78.74,
+        "final_price": 78.74
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "K-ANGELS-SHARE-ON-THE--S",
+      "brand": "KILIAN",
+      "name": "Angels Share On The Rocks",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 275.0,
+        "discount_pct": 0.24,
+        "sale_price": 261.55,
+        "coupon": "20% coupon",
+        "price_after_coupon": 209.24,
+        "final_price": 209.24
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "GA-ACQUA-DI-GIO-ABSOLU-S",
+      "brand": "GIORGIO ARMANI",
+      "name": "Acqua Di Gio Absolu",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 190.0,
+        "discount_pct": 0.26,
+        "sale_price": 159.99,
+        "coupon": "$20.00 coupon",
+        "price_after_coupon": 139.99,
+        "final_price": 139.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MA-ROYAL-COLLECTION-MAJ-S",
+      "brand": "MAISON ASRAR",
+      "name": "Royal Collection Majesty",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 60.0,
+        "discount_pct": 0.25,
+        "sale_price": 54.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 44.99,
+        "final_price": 44.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "M-INSTANT-CRUSH-S",
+      "brand": "MANCERA",
+      "name": "Instant Crush",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 190.0,
+        "discount_pct": 0.59,
+        "sale_price": 112.49,
+        "coupon": "30% coupon",
+        "price_after_coupon": 78.74,
+        "final_price": 78.74
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "C-CREED-SILVER-MOUNTAI-S",
+      "brand": "CREED",
+      "name": "Creed Silver Mountain Water",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 360.0,
+        "discount_pct": 0.5,
+        "sale_price": 224.94,
+        "coupon": "20% coupon",
+        "price_after_coupon": 179.95,
+        "final_price": 179.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "YSL-MYSLF-REFILL-S",
+      "brand": "YVES SAINT LAURENT",
+      "name": "Myslf Refill",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 182.0,
+        "discount_pct": 0.37,
+        "sale_price": 142.49,
+        "coupon": "20% coupon",
+        "price_after_coupon": 113.99,
+        "final_price": 113.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "NR-PURE-MUSC-BLANC-INTE-S",
+      "brand": "NARCISO RODRIGUEZ",
+      "name": "Pure Musc Blanc Intense",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 170.0,
+        "discount_pct": 0.32,
+        "sale_price": 145.3,
+        "coupon": "20% coupon",
+        "price_after_coupon": 116.24,
+        "final_price": 116.24
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "RP-BURLINGTON-1819-S",
+      "brand": "ROJA PARFUMS",
+      "name": "Burlington 1819",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 430.0,
+        "discount_pct": 0.55,
+        "sale_price": 244.11,
+        "coupon": "20% coupon",
+        "price_after_coupon": 195.29,
+        "final_price": 195.29
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "C-MILLESEME-IMPERIAL-S",
+      "brand": "CREED",
+      "name": "Milleseme Imperial",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 360.0,
+        "discount_pct": 0.54,
+        "sale_price": 206.19,
+        "coupon": "20% coupon",
+        "price_after_coupon": 164.95,
+        "final_price": 164.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "G-GUILTY-ELIXIR-DE-PAR-S",
+      "brand": "GUCCI",
+      "name": "Guilty Elixir de Parfum pour Homme Guilty Elixir de Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 205.0,
+        "discount_pct": 0.51,
+        "sale_price": 124.98,
+        "coupon": "20% coupon",
+        "price_after_coupon": 99.98,
+        "final_price": 99.98
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "A-PERFUMES-MENS-9PM-S",
+      "brand": "AFNAN",
+      "name": "Perfumes Men's 9PM",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 100.0,
+        "discount_pct": 0.72,
+        "sale_price": 27.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 27.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "P-PARADOXE-S",
+      "brand": "PRADA",
+      "name": "Paradoxe",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 180.0,
+        "discount_pct": 0.39,
+        "sale_price": 109.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 109.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "D-CHRISTIAN-DIOR-MENS--S",
+      "brand": "DIOR",
+      "name": "Christian Dior Men's Sauvage Elixir",
+      "variant": "Standard",
+      "type": null,
+      "pricing": {
+        "currency": "USD",
+        "retail_price": null,
+        "discount_pct": 0.3,
+        "sale_price": 235.56,
+        "coupon": "30% coupon",
+        "price_after_coupon": 164.89,
+        "final_price": 164.89
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "V-SIGNATURE-HOMME-S",
+      "brand": "VERSACE",
+      "name": "Signature Homme",
+      "variant": "Standard",
+      "type": "EDT",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 120.0,
+        "discount_pct": 0.61,
+        "sale_price": 58.13,
+        "coupon": "20% coupon",
+        "price_after_coupon": 46.5,
+        "final_price": 46.5
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "EA-GIORGIO-ARMANI-MENS--S",
+      "brand": "EMPORIO ARMANI",
+      "name": "Giorgio Armani Men's Emporio Armani Stronger With You Intensely",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 150.0,
+        "discount_pct": 0.21,
+        "sale_price": 147.6,
+        "coupon": "20% coupon",
+        "price_after_coupon": 118.08,
+        "final_price": 118.08
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "GA-ACQUA-DI-GIO-MEN-S",
+      "brand": "GIORGIO ARMANI",
+      "name": "Acqua Di Gio Men",
+      "variant": "Standard",
+      "type": "EDT",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 130.0,
+        "discount_pct": 0.49,
+        "sale_price": 83.11,
+        "coupon": "20% coupon",
+        "price_after_coupon": 66.49,
+        "final_price": 66.49
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "A-THE-MOST-WANTED-PARF-S",
+      "brand": "AZZARO",
+      "name": "The Most Wanted Parfum Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 170.0,
+        "discount_pct": 0.48,
+        "sale_price": 111.55,
+        "coupon": "20% coupon",
+        "price_after_coupon": 89.24,
+        "final_price": 89.24
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "GO-NICHE-COLLECTION-MAN-S",
+      "brand": "GULF ORCHID",
+      "name": "Niche Collection Mango Ice",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 40.0,
+        "discount_pct": 0.25,
+        "sale_price": 39.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 29.99,
+        "final_price": 29.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "GA-EMPORIO-ARMANI-STRON-S",
+      "brand": "GIORGIO ARMANI",
+      "name": "Emporio Armani Stronger With You Absolutely",
+      "variant": "Standard",
+      "type": "Eau De Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 160.0,
+        "discount_pct": 0.42,
+        "sale_price": 116.24,
+        "coupon": "20% coupon",
+        "price_after_coupon": 92.99,
+        "final_price": 92.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "V&R-SPICEBOMB-EXTREME-S",
+      "brand": "VIKTOR & ROLF",
+      "name": "Spicebomb Extreme",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 155.0,
+        "discount_pct": 0.49,
+        "sale_price": 78.95,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 78.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "S-VIBRATO-T",
+      "brand": "SOSPIRO",
+      "name": "Vibrato",
+      "variant": "Tester",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 325.0,
+        "discount_pct": 0.43,
+        "sale_price": 230.24,
+        "coupon": "20% coupon",
+        "price_after_coupon": 184.19,
+        "final_price": 184.19
+      },
+      "is_tester": true
+    },
+    {
+      "sku": "D-CHRISTIAN-DIOR-MENS--S",
+      "brand": "DIOR",
+      "name": "Christian Dior Men's Dior Homme Sport 2021",
+      "variant": "Standard",
+      "type": "EDT",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": null,
+        "discount_pct": 0.3,
+        "sale_price": 152.41,
+        "coupon": "30% coupon",
+        "price_after_coupon": 106.69,
+        "final_price": 106.69
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "GAB-INGENIOUS-GINGER-PER-S",
+      "brand": "GOLDFIELD AND BANKS",
+      "name": "Ingenious Ginger Perfume",
+      "variant": "Standard",
+      "type": null,
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 160.0,
+        "discount_pct": 0.25,
+        "sale_price": 120.0,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 120.0
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "X-ATP-TORINO-22-S",
+      "brand": "XERJOFF",
+      "name": "ATP Torino 22",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 215.0,
+        "discount_pct": 0.44,
+        "sale_price": 149.94,
+        "coupon": "20% coupon",
+        "price_after_coupon": 119.95,
+        "final_price": 119.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "TF-BLACK-ORCHID-S",
+      "brand": "TOM FORD",
+      "name": "Black Orchid",
+      "variant": "Standard",
+      "type": "Eau De Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 240.0,
+        "discount_pct": 0.47,
+        "sale_price": 157.56,
+        "coupon": "20% coupon",
+        "price_after_coupon": 126.05,
+        "final_price": 126.05
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "TF-NOIR-EXTREME-PARFUM-S",
+      "brand": "TOM FORD",
+      "name": "Noir Extreme Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 300.0,
+        "discount_pct": 0.53,
+        "sale_price": 176.93,
+        "coupon": "20% coupon",
+        "price_after_coupon": 141.54,
+        "final_price": 141.54
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "AAM-KAAF-S",
+      "brand": "AHMED AL MAGHRIBI",
+      "name": "Kaaf",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 75.0,
+        "discount_pct": 0.55,
+        "sale_price": 33.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 33.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "P-PARADIGME-S",
+      "brand": "PRADA",
+      "name": "Paradigme",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 140.0,
+        "discount_pct": 0.43,
+        "sale_price": 99.91,
+        "coupon": "20% coupon",
+        "price_after_coupon": 79.93,
+        "final_price": 79.93
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "JPG-LE-BEAU-LE-PARFUM-S",
+      "brand": "JEAN PAUL GAULTIER",
+      "name": "Le Beau Le Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 134.0,
+        "discount_pct": 0.35,
+        "sale_price": 108.1,
+        "coupon": "20% coupon",
+        "price_after_coupon": 86.48,
+        "final_price": 86.48
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "B-HER-ELIXIR-S",
+      "brand": "BURBERRY",
+      "name": "Her Elixir",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 190.0,
+        "discount_pct": 0.39,
+        "sale_price": 145.46,
+        "coupon": "20% coupon",
+        "price_after_coupon": 116.37,
+        "final_price": 116.37
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MG-CHECK-PLEASE-S",
+      "brand": "MIND GAMES",
+      "name": "Check Please",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 395.0,
+        "discount_pct": 0.36,
+        "sale_price": 317.44,
+        "coupon": "20% coupon",
+        "price_after_coupon": 253.95,
+        "final_price": 253.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "C-CREED-ELADARIA-S",
+      "brand": "CREED",
+      "name": "Creed Eladaria",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 460.0,
+        "discount_pct": 0.42,
+        "sale_price": 331.19,
+        "coupon": "20% coupon",
+        "price_after_coupon": 264.95,
+        "final_price": 264.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "X-CASAMORATI-MEFISTO-S",
+      "brand": "XERJOFF",
+      "name": "Casamorati Mefisto",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 305.0,
+        "discount_pct": 0.47,
+        "sale_price": 203.69,
+        "coupon": "20% coupon",
+        "price_after_coupon": 162.95,
+        "final_price": 162.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "G-LHOMME-IDEAL-EXTREME-S",
+      "brand": "GUERLAIN",
+      "name": "L'Homme Ideal Extreme",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 129.0,
+        "discount_pct": 0.39,
+        "sale_price": 112.49,
+        "coupon": "30% coupon",
+        "price_after_coupon": 78.74,
+        "final_price": 78.74
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "S-IL-PARDRINO-T",
+      "brand": "SOSPIRO",
+      "name": "Il Pardrino",
+      "variant": "Tester",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 326.0,
+        "discount_pct": 0.54,
+        "sale_price": 187.49,
+        "coupon": "20% coupon",
+        "price_after_coupon": 149.99,
+        "final_price": 149.99
+      },
+      "is_tester": true
+    },
+    {
+      "sku": "IM-LE-SEL-DISSEY-S",
+      "brand": "ISSEY MIYAKE",
+      "name": "Le Sel D'Issey",
+      "variant": "Standard",
+      "type": "EDT",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 161.0,
+        "discount_pct": 0.62,
+        "sale_price": 75.55,
+        "coupon": "20% coupon",
+        "price_after_coupon": 60.44,
+        "final_price": 60.44
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "TK-STAR-CHASER-S",
+      "brand": "THOMAS KOSMALA",
+      "name": "Star Chaser",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 235.0,
+        "discount_pct": 0.57,
+        "sale_price": 109.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 99.99,
+        "final_price": 99.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "M-AMORE-CAFFE-S",
+      "brand": "MANCERA",
+      "name": "Amore Caffe",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 200.0,
+        "discount_pct": 0.55,
+        "sale_price": 109.99,
+        "coupon": "$20.00 coupon",
+        "price_after_coupon": 89.99,
+        "final_price": 89.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "B-HER-S",
+      "brand": "BURBERRY",
+      "name": "Her",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 181.0,
+        "discount_pct": 0.53,
+        "sale_price": 106.38,
+        "coupon": "20% coupon",
+        "price_after_coupon": 85.1,
+        "final_price": 85.1
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "YSL-MYSLF-LE-PARFUM-PARF-S",
+      "brand": "YVES SAINT LAURENT",
+      "name": "Myslf Le Parfum Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 150.0,
+        "discount_pct": 0.4,
+        "sale_price": 112.8,
+        "coupon": "20% coupon",
+        "price_after_coupon": 90.24,
+        "final_price": 90.24
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "D&G-THE-ONE-POUR-HOMME-P-S",
+      "brand": "DOLCE & GABBANA",
+      "name": "The One Pour Homme Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 195.0,
+        "discount_pct": 0.51,
+        "sale_price": 94.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 94.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "R-HAWAS-S",
+      "brand": "RASASI",
+      "name": "Hawas",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 92.0,
+        "discount_pct": 0.65,
+        "sale_price": 32.0,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 32.0
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "JPG-ULTRA-MALE-INTENSE-S",
+      "brand": "JEAN PAUL GAULTIER",
+      "name": "Ultra Male Intense",
+      "variant": "Standard",
+      "type": "EDT",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 135.0,
+        "discount_pct": 0.37,
+        "sale_price": 106.94,
+        "coupon": "20% coupon",
+        "price_after_coupon": 85.55,
+        "final_price": 85.55
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "RL-POLO-67-EXTREME-GIFT-S",
+      "brand": "RALPH LAUREN",
+      "name": "Polo 67 Extreme Gift Set Fragrances 3605973084391",
+      "variant": "Standard",
+      "type": null,
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 220.0,
+        "discount_pct": 0.57,
+        "sale_price": 94.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 94.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "X-V-ERBA-GOLD-S",
+      "brand": "XERJOFF",
+      "name": "V Erba Gold",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 300.0,
+        "discount_pct": 0.38,
+        "sale_price": 232.44,
+        "coupon": "20% coupon",
+        "price_after_coupon": 185.95,
+        "final_price": 185.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "N-ANI-X-S",
+      "brand": "NISHANE",
+      "name": "Ani X",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 270.0,
+        "discount_pct": 0.57,
+        "sale_price": 145.49,
+        "coupon": "20% coupon",
+        "price_after_coupon": 116.39,
+        "final_price": 116.39
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "YSL-Y-LE-PARFUM-2025-PAR-S",
+      "brand": "YVES SAINT LAURENT",
+      "name": "Y Le Parfum 2025 Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 196.0,
+        "discount_pct": 0.43,
+        "sale_price": 139.43,
+        "coupon": "20% coupon",
+        "price_after_coupon": 111.54,
+        "final_price": 111.54
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "G-INTENSE-OUD-S",
+      "brand": "GUCCI",
+      "name": "Intense Oud",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 240.0,
+        "discount_pct": 0.61,
+        "sale_price": 116.24,
+        "coupon": "20% coupon",
+        "price_after_coupon": 92.99,
+        "final_price": 92.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "X-OUD-STARS-ALEXANDRIA-S",
+      "brand": "XERJOFF",
+      "name": "Oud Stars Alexandria II",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 600.0,
+        "discount_pct": 0.51,
+        "sale_price": 368.69,
+        "coupon": "20% coupon",
+        "price_after_coupon": 294.95,
+        "final_price": 294.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "YSL-MYSLF-LABSOLU-PARFUM-S",
+      "brand": "YVES SAINT LAURENT",
+      "name": "Myslf L'absolu Parfum 2 oz Fragrances 3614274329391",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 180.0,
+        "discount_pct": 0.38,
+        "sale_price": 139.43,
+        "coupon": "20% coupon",
+        "price_after_coupon": 111.54,
+        "final_price": 111.54
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "JPG-LE-BEAU-S",
+      "brand": "JEAN PAUL GAULTIER",
+      "name": "Le Beau",
+      "variant": "Standard",
+      "type": "EDT",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 148.0,
+        "discount_pct": 0.44,
+        "sale_price": 102.89,
+        "coupon": "20% coupon",
+        "price_after_coupon": 82.31,
+        "final_price": 82.31
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "R-ZENITH-S",
+      "brand": "RIIFFS",
+      "name": "Zenith",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 50.0,
+        "discount_pct": 0.3,
+        "sale_price": 44.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 34.99,
+        "final_price": 34.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "R-HAWAS-GOLD-DIGGER-S",
+      "brand": "RASASI",
+      "name": "Hawas Gold Digger",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": null,
+        "discount_pct": 0.22,
+        "sale_price": 44.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 34.99,
+        "final_price": 34.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "A-SUPREMACY-IN-HEAVEN-S",
+      "brand": "AFNAN",
+      "name": "Supremacy In Heaven",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 75.0,
+        "discount_pct": 0.61,
+        "sale_price": 28.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 28.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "C-CREED-QUEEN-OF-SILK-T",
+      "brand": "CREED",
+      "name": "Creed Queen Of Silk",
+      "variant": "Tester",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 445.0,
+        "discount_pct": 0.45,
+        "sale_price": 307.44,
+        "coupon": "20% coupon",
+        "price_after_coupon": 245.95,
+        "final_price": 245.95
+      },
+      "is_tester": true
+    },
+    {
+      "sku": "CH-GOOD-GIRL-BLUSH-S",
+      "brand": "CAROLINA HERRERA",
+      "name": "Good Girl Blush",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 184.0,
+        "discount_pct": 0.42,
+        "sale_price": 133.68,
+        "coupon": "20% coupon",
+        "price_after_coupon": 106.94,
+        "final_price": 106.94
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MG-LIONORA-S",
+      "brand": "MIND GAMES",
+      "name": "Lionora",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 395.0,
+        "discount_pct": 0.36,
+        "sale_price": 317.44,
+        "coupon": "20% coupon",
+        "price_after_coupon": 253.95,
+        "final_price": 253.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "L-DYNASTY-S",
+      "brand": "LATTAFA",
+      "name": "Dynasty",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 85.0,
+        "discount_pct": 0.68,
+        "sale_price": 26.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 26.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "NR-PURE-MUSC-BLANC-INTE-T",
+      "brand": "NARCISO RODRIGUEZ",
+      "name": "Pure Musc Blanc Intense",
+      "variant": "Tester",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 170.0,
+        "discount_pct": 0.41,
+        "sale_price": 109.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 99.99,
+        "final_price": 99.99
+      },
+      "is_tester": true
+    },
+    {
+      "sku": "D&G-LIGHT-BLUE-T",
+      "brand": "DOLCE & GABBANA",
+      "name": "Light Blue",
+      "variant": "Tester",
+      "type": "EDT",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 148.0,
+        "discount_pct": 0.73,
+        "sale_price": 39.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 39.99
+      },
+      "is_tester": true
+    },
+    {
+      "sku": "D&G-LIGHT-BLUE-POUR-HOMM-S",
+      "brand": "DOLCE & GABBANA",
+      "name": "Light Blue Pour Homme",
+      "variant": "Standard",
+      "type": "EDT",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 125.0,
+        "discount_pct": 0.6,
+        "sale_price": 49.95,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 49.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "D&G-LIGHT-BLUE-S",
+      "brand": "DOLCE & GABBANA",
+      "name": "Light Blue",
+      "variant": "Standard",
+      "type": "EDT",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 179.0,
+        "discount_pct": 0.72,
+        "sale_price": 49.95,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 49.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "G-VETIVER-PARFUM-PARFU-S",
+      "brand": "GUERLAIN",
+      "name": "Vetiver Parfum Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 199.0,
+        "discount_pct": 0.56,
+        "sale_price": 124.99,
+        "coupon": "30% coupon",
+        "price_after_coupon": 87.49,
+        "final_price": 87.49
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "C-CREED-ORIGINAL-VETIV-T",
+      "brand": "CREED",
+      "name": "Creed Original Vetiver",
+      "variant": "Tester",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 490.0,
+        "discount_pct": 0.55,
+        "sale_price": 269.99,
+        "coupon": "$50.00 coupon",
+        "price_after_coupon": 219.99,
+        "final_price": 219.99
+      },
+      "is_tester": true
+    },
+    {
+      "sku": "MAX-III-THRILLER-S",
+      "brand": "MAISON ASRAR X CAL COLOGNE",
+      "name": "III Thriller",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 60.0,
+        "discount_pct": 0.25,
+        "sale_price": 44.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 44.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "PR-INVICTUS-PARFUM-S",
+      "brand": "PACO RABANNE",
+      "name": "Invictus Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 140.0,
+        "discount_pct": 0.43,
+        "sale_price": 99.99,
+        "coupon": "20% coupon",
+        "price_after_coupon": 79.99,
+        "final_price": 79.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "R-HAWAS-MALIBU-S",
+      "brand": "RASASI",
+      "name": "Hawas Malibu",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 110.0,
+        "discount_pct": 0.68,
+        "sale_price": 34.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 34.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MA-REY-S",
+      "brand": "MAISON ASRAR",
+      "name": "Rey",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 40.0,
+        "discount_pct": 0.25,
+        "sale_price": 39.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 29.99,
+        "final_price": 29.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "C-GREEN-IRISH-TWEED-S",
+      "brand": "CREED",
+      "name": "Green Irish Tweed",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 345.0,
+        "discount_pct": 0.39,
+        "sale_price": 262.44,
+        "coupon": "20% coupon",
+        "price_after_coupon": 209.95,
+        "final_price": 209.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "C-AVENTUS-S",
+      "brand": "CREED",
+      "name": "Aventus",
+      "variant": "Standard",
+      "type": "Cologne",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 495.0,
+        "discount_pct": 0.32,
+        "sale_price": 334.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 334.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MFK-BACCARAT-ROUGE-540-S",
+      "brand": "MAISON FRANCIS KURKDJIAN",
+      "name": "Baccarat Rouge 540",
+      "variant": "Standard",
+      "type": "Extrait De Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 975.0,
+        "discount_pct": 0.15,
+        "sale_price": 824.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 824.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "D-CHRISTIAN-DIOR-MENS--S",
+      "brand": "DIOR",
+      "name": "Christian Dior Men's Homme Intense",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": null,
+        "discount_pct": 0.3,
+        "sale_price": 221.7,
+        "coupon": "30% coupon",
+        "price_after_coupon": 155.19,
+        "final_price": 155.19
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "P-LUNA-ROSSA-BLACK-S",
+      "brand": "PRADA",
+      "name": "Luna Rossa Black",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 155.0,
+        "discount_pct": 0.39,
+        "sale_price": 94.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 94.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "V-EROS-ENERGY-S",
+      "brand": "VERSACE",
+      "name": "Eros Energy",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 150.0,
+        "discount_pct": 0.49,
+        "sale_price": 95.31,
+        "coupon": "20% coupon",
+        "price_after_coupon": 76.25,
+        "final_price": 76.25
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "JM-GAME-OF-SPADE-FULLHO-S",
+      "brand": "JO MILANO",
+      "name": "Game Of Spade Full-House Refresh Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 100.0,
+        "discount_pct": 0.1,
+        "sale_price": 89.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 89.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MG-MENTOR-S",
+      "brand": "MIND GAMES",
+      "name": "Mentor",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 475.0,
+        "discount_pct": 0.36,
+        "sale_price": 382.44,
+        "coupon": "20% coupon",
+        "price_after_coupon": 305.95,
+        "final_price": 305.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "A-ODYSSEY-MANDARIN-SKY-S",
+      "brand": "ARMAF",
+      "name": "Odyssey Mandarin Sky",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 90.0,
+        "discount_pct": 0.69,
+        "sale_price": 28.25,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 28.25
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "JPG-LE-MALE-ELIXIR-PARFU-S",
+      "brand": "JEAN PAUL GAULTIER",
+      "name": "Le Male Elixir Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 141.0,
+        "discount_pct": 0.44,
+        "sale_price": 98.81,
+        "coupon": "20% coupon",
+        "price_after_coupon": 79.05,
+        "final_price": 79.05
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "OJ-MONTABACO-INTENSIVO--S",
+      "brand": "ORMONDE JAYNE",
+      "name": "Montabaco Intensivo Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 365.0,
+        "discount_pct": 0.32,
+        "sale_price": 249.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 249.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "JM-GAME-OF-SPADES-WILDC-S",
+      "brand": "JO MILANO",
+      "name": "Game of Spades WildCard Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 320.0,
+        "discount_pct": 0.75,
+        "sale_price": 78.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 78.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "L-ASAD-ELIXIR-S",
+      "brand": "LATTAFA",
+      "name": "Asad Elixir",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 80.0,
+        "discount_pct": 0.63,
+        "sale_price": 29.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 29.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "JM-GAME-OF-SPADES-FULLH-S",
+      "brand": "JO MILANO",
+      "name": "Game Of Spades Full-House Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 220.0,
+        "discount_pct": 0.7,
+        "sale_price": 66.5,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 66.5
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "X-40-KNOTS-JOIN-THE-CL-S",
+      "brand": "XERJOFF",
+      "name": "40 Knots Join The Club",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 215.0,
+        "discount_pct": 0.49,
+        "sale_price": 137.44,
+        "coupon": "20% coupon",
+        "price_after_coupon": 109.95,
+        "final_price": 109.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MM-REPLICA-SAILING-DAY-S",
+      "brand": "MAISON MARGIELA",
+      "name": "Replica Sailing Day",
+      "variant": "Standard",
+      "type": "Eau De Toilette",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 170.0,
+        "discount_pct": 0.53,
+        "sale_price": 100.93,
+        "coupon": "20% coupon",
+        "price_after_coupon": 80.74,
+        "final_price": 80.74
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "YSL-Y-S",
+      "brand": "YVES SAINT LAURENT",
+      "name": "Y",
+      "variant": "Standard",
+      "type": "Eau de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 136.0,
+        "discount_pct": 0.41,
+        "sale_price": 101.13,
+        "coupon": "20% coupon",
+        "price_after_coupon": 80.9,
+        "final_price": 80.9
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "PDM-DELINA-S",
+      "brand": "PARFUMS DE MARLY",
+      "name": "Delina",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 410.0,
+        "discount_pct": 0.1,
+        "sale_price": 369.0,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 369.0
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MA-VANILLA-AURA-S",
+      "brand": "MAISON ASRAR",
+      "name": "Vanilla Aura",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 50.0,
+        "discount_pct": 0.4,
+        "sale_price": 39.99,
+        "coupon": "$10.00 coupon",
+        "price_after_coupon": 29.99,
+        "final_price": 29.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "A-CLUB-DE-NUIT-INTENSE-S",
+      "brand": "ARMAF",
+      "name": "Club De Nuit Intense Overdose",
+      "variant": "Standard",
+      "type": "Extrait de Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": null,
+        "discount_pct": null,
+        "sale_price": 70.0,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 70.0
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "JPG-LE-MALE-LE-PARFUM-S",
+      "brand": "JEAN PAUL GAULTIER",
+      "name": "Le Male Le Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 208.0,
+        "discount_pct": 0.36,
+        "sale_price": 166.24,
+        "coupon": "20% coupon",
+        "price_after_coupon": 132.99,
+        "final_price": 132.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "D-DO-SON-S",
+      "brand": "DIPTYQUE",
+      "name": "Do Son",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 260.0,
+        "discount_pct": 0.38,
+        "sale_price": 159.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 159.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "GA-ACQUA-DI-GIO-PROFOND-S",
+      "brand": "GIORGIO ARMANI",
+      "name": "Acqua Di Gio Profondo",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 190.0,
+        "discount_pct": 0.35,
+        "sale_price": 154.31,
+        "coupon": "20% coupon",
+        "price_after_coupon": 123.45,
+        "final_price": 123.45
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "A-RARE-REEF-S",
+      "brand": "AFNAN",
+      "name": "Rare Reef",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": null,
+        "discount_pct": null,
+        "sale_price": 31.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 31.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "B-HERO-S",
+      "brand": "BURBERRY",
+      "name": "Hero",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 165.0,
+        "discount_pct": 0.52,
+        "sale_price": 99.91,
+        "coupon": "20% coupon",
+        "price_after_coupon": 79.93,
+        "final_price": 79.93
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "C-CREED-ORIGINAL-VETIV-S",
+      "brand": "CREED",
+      "name": "Creed Original Vetiver",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 490.0,
+        "discount_pct": 0.45,
+        "sale_price": 337.44,
+        "coupon": "20% coupon",
+        "price_after_coupon": 269.95,
+        "final_price": 269.95
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "FM-CARNAL-FLOWER-S",
+      "brand": "FREDERIC MALLE",
+      "name": "Carnal Flower",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 470.0,
+        "discount_pct": 0.48,
+        "sale_price": 303.11,
+        "coupon": "20% coupon",
+        "price_after_coupon": 242.49,
+        "final_price": 242.49
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "NR-PURE-MUSC-T",
+      "brand": "NARCISO RODRIGUEZ",
+      "name": "Pure Musc",
+      "variant": "Tester",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 124.0,
+        "discount_pct": 0.53,
+        "sale_price": 72.74,
+        "coupon": "20% coupon",
+        "price_after_coupon": 58.19,
+        "final_price": 58.19
+      },
+      "is_tester": true
+    },
+    {
+      "sku": "JC-I-WANT-CHOO-S",
+      "brand": "JIMMY CHOO",
+      "name": "I Want Choo",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 155.0,
+        "discount_pct": 0.55,
+        "sale_price": 69.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 69.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "TF-PRIVATE-BLEND-FUCKIN-S",
+      "brand": "TOM FORD",
+      "name": "Private Blend Fucking Fabulous",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 570.0,
+        "discount_pct": 0.4,
+        "sale_price": 424.36,
+        "coupon": "20% coupon",
+        "price_after_coupon": 339.49,
+        "final_price": 339.49
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "GDT-BIANCO-LATTE-S",
+      "brand": "GIARDINI DI TOSCANA",
+      "name": "Bianco Latte",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 160.0,
+        "discount_pct": 0.06,
+        "sale_price": 149.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 149.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "A-CLUB-DE-NUIT-BLUE-IC-S",
+      "brand": "ARMAF",
+      "name": "Club De Nuit Blue Iconic",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 125.0,
+        "discount_pct": 0.68,
+        "sale_price": 39.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 39.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "JM-GAME-OF-SPADES-TRICK-S",
+      "brand": "JO MILANO",
+      "name": "Game of Spades Trick Parfum",
+      "variant": "Standard",
+      "type": "Parfum",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": null,
+        "discount_pct": null,
+        "sale_price": 79.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 79.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "MFK-GRAND-SOIR-S",
+      "brand": "MAISON FRANCIS KURKDJIAN",
+      "name": "Grand Soir",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 265.0,
+        "discount_pct": null,
+        "sale_price": 264.99,
+        "coupon": null,
+        "price_after_coupon": null,
+        "final_price": 264.99
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "B-BLACK-SAFFRON-S",
+      "brand": "BYREDO",
+      "name": "Black Saffron",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 330.0,
+        "discount_pct": 0.49,
+        "sale_price": 208.54,
+        "coupon": "20% coupon",
+        "price_after_coupon": 166.83,
+        "final_price": 166.83
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "GA-ARMANI-CODE-S",
+      "brand": "GIORGIO ARMANI",
+      "name": "Armani Code",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 198.0,
+        "discount_pct": 0.54,
+        "sale_price": 112.8,
+        "coupon": "20% coupon",
+        "price_after_coupon": 90.24,
+        "final_price": 90.24
+      },
+      "is_tester": false
+    },
+    {
+      "sku": "X-V-ACCENTO-S",
+      "brand": "XERJOFF",
+      "name": "V Accento",
+      "variant": "Standard",
+      "type": "EDP",
+      "pricing": {
+        "currency": "USD",
+        "retail_price": 300.0,
+        "discount_pct": 0.52,
+        "sale_price": 181.19,
+        "coupon": "20% coupon",
+        "price_after_coupon": 144.95,
+        "final_price": 144.95
+      },
+      "is_tester": false
+    }
+  ]
+}

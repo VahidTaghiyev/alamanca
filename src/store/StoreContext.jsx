@@ -235,6 +235,12 @@ export function StoreProvider({ children }) {
     setProducts((prev) => prev.map((p) => (p.id === id ? normalizePerfumes([updated])[0] : p)));
   }, []);
 
+  const syncCatalog = useCallback(async () => {
+    const res = await api.syncCatalog();
+    await refreshCatalog();
+    return res;
+  }, [refreshCatalog]);
+
   const saveSettings = useCallback(async (nextRate, nextFee) => {
     const settings = await api.updateSettings({ rate: nextRate, fee: nextFee });
     setRate(settings.rate);
@@ -385,6 +391,7 @@ export function StoreProvider({ children }) {
       saveProduct,
       archiveProduct,
       unarchiveProduct,
+      syncCatalog,
       saveSettings,
       updateOrder,
       loadAdminOrders,
@@ -426,6 +433,7 @@ export function StoreProvider({ children }) {
       saveProduct,
       archiveProduct,
       unarchiveProduct,
+      syncCatalog,
       saveSettings,
       updateOrder,
       loadAdminOrders,
