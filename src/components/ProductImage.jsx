@@ -43,6 +43,7 @@ export function ProductImage({ product, variant = 'card', alt }) {
         src={src}
         alt={alt || `${product.brand} ${product.name}`}
         loading="lazy"
+        decoding="async"
         onError={() => setFailedSrc(src)}
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
       />

@@ -89,8 +89,9 @@ export function useScrollStagger(ref, selector, deps = []) {
     if (!el) return undefined;
     if (prefersReducedMotion()) return undefined;
     const ctx = gsap.context(() => {
-      const targets = gsap.utils.toArray(selector);
-      if (!targets.length) return;
+      const allTargets = gsap.utils.toArray(selector);
+      if (!allTargets.length) return;
+      const targets = allTargets.slice(0, 16);
       gsap.fromTo(
         targets,
         { autoAlpha: 0, y: RISE },

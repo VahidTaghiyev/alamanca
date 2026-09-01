@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Breadcrumb, Icon, PillButton, SizeChip } from '../ds/components.jsx';
 import { ProductImage } from '../components/ProductImage.jsx';
@@ -22,7 +22,15 @@ export function Shop() {
   // Archived products stay in admin history but never reach the storefront.
   const listed = useMemo(() => products.filter(isActivePerfume), [products]);
 
-  const brands = useMemo(() => Array.from(new Set(listed.map((p) => p.brand))).sort(), [listed]);
+  const brandCounts = useMemo(() => {
+    const counts = {};
+    for (const p of listed) {
+      counts[p.brand] = (counts[p.brand] || 0) + 1;
+    }
+    return counts;
+  }, [listed]);
+
+  const brands = useMemo(() => Object.keys(brandCounts).sort(), [brandCounts]);
 
   const list = useMemo(() => {
     const term = q.trim().toLowerCase();
@@ -39,14 +47,28 @@ export function Shop() {
     return out;
   }, [listed, q, gender, brand, sort, finalPrice]);
 
-  useScrollStagger(gridRef, '[data-shop-card]', [list.length, loading]);
+  // A stable key that changes only when the user changes filters/search/sort.
+  // Resetting visibleCount on this key (rather than on `list` object identity)
+  // avoids cascading renders.
+  const filterKey = `${q}|${gender}|${brand}|${sort}`;
+  const [visibleCount, setVisibleCount] = useState(24);
+  const prevFilterKey = useRef(filterKey);
+  // eslint-disable-next-line react-compiler/react-compiler
+  if (prevFilterKey.current !== filterKey) {
+    prevFilterKey.current = filterKey;
+    if (visibleCount !== 24) setVisibleCount(24);
+  }
 
-  const showGrid = !loading && list.length > 0;
-  const noResults = !loading && list.length === 0;
+  const visibleList = useMemo(() => list.slice(0, visibleCount), [list, visibleCount]);
+
+  useScrollStagger(gridRef, '[data-shop-card]', [visibleList.length, loading]);
+
+  const showGrid = !loading && visibleList.length > 0;
+  const noResults = !loading && visibleList.length === 0;
   const showingLabel =
     lang === 'az'
-      ? `${list.length} ətir (${listed.length} məhsuldan)`
-      : `Showing ${list.length} of ${listed.length} perfumes`;
+      ? `${visibleList.length} ətir göstərilir (${list.length} məhsuldan)`
+      : `Showing ${visibleList.length} of ${list.length} perfumes`;
 
   const genders = [
     ['all', t.all],
@@ -134,7 +156,7 @@ export function Shop() {
                 >
                   <span>{o.label}</span>
                   <span style={{ font: 'var(--type-caption-tight)', color: 'var(--ink-500)' }}>
-                    {o.v === 'all' ? listed.length : listed.filter((p) => p.brand === o.v).length}
+                    {o.v === 'all' ? listed.length : brandCounts[o.v]}
                   </span>
                 </button>
               ))}
@@ -243,10 +265,10 @@ export function Shop() {
                 marginTop: 24,
               }}
             >
-              {list.map((p) => {
+              {visibleList.map((p) => {
                 const card = cardOf(p);
                 return (
-                  <div key={p.id} data-shop-card style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  <div key={p.id} data-shop-card style={{ display: 'flex', flexDirection: 'column', gap: 14, contentVisibility: 'auto', containIntrinsicSize: '238px 400px' }}>
                     <button
                       type="button"
                       onClick={() => navigate(`/perfumes/${p.slug}`)}
@@ -330,6 +352,14 @@ export function Shop() {
                   </div>
                 );
               })}
+            </div>
+          ) : null}
+
+          {showGrid && visibleList.length < list.length ? (
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: 40 }}>
+              <PillButton size="md" tone="secondary" onClick={() => setVisibleCount((c) => c + 24)}>
+                Load More
+              </PillButton>
             </div>
           ) : null}
 
