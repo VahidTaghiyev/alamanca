@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { STATUSES } from '../data/seed.js';
 import { STRINGS, translate, pick } from '../i18n/strings.js';
-import { isActivePerfume, normalizePerfumes } from '../lib/perfumes.js';
+import { isActivePerfume, normalizePerfumes, formatBrand } from '../lib/perfumes.js';
 import { api, jomashopUrl } from '../lib/api.js';
 
 const StoreContext = createContext(null);
@@ -241,6 +241,13 @@ export function StoreProvider({ children }) {
     return res;
   }, [refreshCatalog]);
 
+  const eraseProducts = useCallback(async () => {
+    const res = await api.eraseProducts();
+    await refreshCatalog();
+    setCart([]);
+    return res;
+  }, [refreshCatalog]);
+
   const saveSettings = useCallback(async (nextRate, nextFee) => {
     const settings = await api.updateSettings({ rate: nextRate, fee: nextFee });
     setRate(settings.rate);
@@ -299,7 +306,7 @@ export function StoreProvider({ children }) {
       const image = p.image || p.images?.[0] || '';
       return {
         id: p.id,
-        brand: p.brand,
+        brand: formatBrand(p.brand),
         name: p.name,
         conc: p.conc,
         size: p.size,
@@ -392,6 +399,7 @@ export function StoreProvider({ children }) {
       archiveProduct,
       unarchiveProduct,
       syncCatalog,
+      eraseProducts,
       saveSettings,
       updateOrder,
       loadAdminOrders,
@@ -434,6 +442,7 @@ export function StoreProvider({ children }) {
       archiveProduct,
       unarchiveProduct,
       syncCatalog,
+      eraseProducts,
       saveSettings,
       updateOrder,
       loadAdminOrders,

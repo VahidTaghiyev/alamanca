@@ -4,7 +4,7 @@ import { Breadcrumb, Icon, PillButton, SizeChip } from '../ds/components.jsx';
 import { ProductImage } from '../components/ProductImage.jsx';
 import { useStore } from '../store/StoreContext.jsx';
 import { useUi } from '../store/UiContext.jsx';
-import { isActivePerfume } from '../lib/perfumes.js';
+import { isActivePerfume, formatBrand } from '../lib/perfumes.js';
 import { usePageEnter, useScrollStagger } from '../anim/motion.js';
 
 export function Shop() {
@@ -22,21 +22,31 @@ export function Shop() {
   // Archived products stay in admin history but never reach the storefront.
   const listed = useMemo(() => products.filter(isActivePerfume), [products]);
 
+  const [brandSearch, setBrandSearch] = useState('');
+
   const brandCounts = useMemo(() => {
     const counts = {};
     for (const p of listed) {
-      counts[p.brand] = (counts[p.brand] || 0) + 1;
+      const b = formatBrand(p.brand);
+      counts[b] = (counts[b] || 0) + 1;
     }
     return counts;
   }, [listed]);
 
-  const brands = useMemo(() => Object.keys(brandCounts).sort(), [brandCounts]);
+  const brands = useMemo(() => Object.keys(brandCounts).sort((a, b) => a.localeCompare(b)), [brandCounts]);
+
+  const filteredBrands = useMemo(() => {
+    const term = brandSearch.trim().toLowerCase();
+    if (!term) return brands;
+    return brands.filter((b) => b.toLowerCase().includes(term));
+  }, [brands, brandSearch]);
 
   const list = useMemo(() => {
     const term = q.trim().toLowerCase();
+    const selectedBrand = brand.trim().toLowerCase();
     let out = listed.filter((p) => {
       if (gender !== 'all' && p.gender !== gender) return false;
-      if (brand !== 'all' && p.brand !== brand) return false;
+      if (selectedBrand !== 'all' && formatBrand(p.brand).toLowerCase() !== selectedBrand) return false;
       if (term && `${p.brand} ${p.name}`.toLowerCase().indexOf(term) < 0) return false;
       return true;
     });
@@ -133,33 +143,176 @@ export function Shop() {
             </div>
             <div style={{ height: 1, background: 'var(--line)' }} />
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <span style={{ font: 'var(--type-label)' }}>{t.brand}</span>
-              {[{ label: t.all, v: 'all' }, ...brands.map((b) => ({ label: b, v: b }))].map((o) => (
-                <button
-                  key={o.v}
-                  type="button"
-                  onClick={() => setBrand(o.v)}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <span style={{ font: 'var(--type-label)' }}>{t.brand}</span>
+                {brand !== 'all' ? (
+                  <button
+                    type="button"
+                    onClick={() => setBrand('all')}
+                    style={{
+                      background: 'none',
+                      border: 0,
+                      padding: 0,
+                      cursor: 'pointer',
+                      font: 'var(--type-caption-tight)',
+                      color: 'var(--ink-500)',
+                      textDecoration: 'underline',
+                    }}
+                  >
+                    {t.clearFilter || 'Clear'}
+                  </button>
+                ) : null}
+              </div>
+
+              {/* Brand Search Bar */}
+              <div
+                style={{
+                  position: 'relative',
+                  display: 'flex',
+                  alignItems: 'center',
+                }}
+              >
+                <span
                   style={{
+                    position: 'absolute',
+                    left: 12,
+                    pointerEvents: 'none',
                     display: 'flex',
                     alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: 8,
-                    background: 'none',
-                    border: 0,
-                    padding: 0,
-                    cursor: 'pointer',
-                    textAlign: 'left',
-                    font: 'var(--type-link)',
-                    color: brand === o.v ? 'var(--ink)' : 'var(--ink-700)',
+                    color: 'var(--ink-500)',
                   }}
                 >
-                  <span>{o.label}</span>
-                  <span style={{ font: 'var(--type-caption-tight)', color: 'var(--ink-500)' }}>
-                    {o.v === 'all' ? listed.length : brandCounts[o.v]}
-                  </span>
-                </button>
-              ))}
+                  <Icon name="search" size={16} />
+                </span>
+                <input
+                  type="text"
+                  value={brandSearch}
+                  onChange={(e) => setBrandSearch(e.target.value)}
+                  placeholder={t.searchBrands || 'Search brands...'}
+                  style={{
+                    width: '100%',
+                    height: 38,
+                    padding: '0 32px 0 36px',
+                    borderRadius: 'var(--radius-pill)',
+                    background: 'var(--surface-subtle)',
+                    border: '1px solid transparent',
+                    font: 'var(--type-caption-tight)',
+                    color: 'var(--ink)',
+                    boxSizing: 'border-box',
+                    outline: 'none',
+                    transition: 'border-color 150ms ease',
+                  }}
+                  onFocus={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--ink-300)';
+                  }}
+                  onBlur={(e) => {
+                    e.currentTarget.style.borderColor = 'transparent';
+                  }}
+                />
+                {brandSearch ? (
+                  <button
+                    type="button"
+                    onClick={() => setBrandSearch('')}
+                    aria-label="Clear brand search"
+                    style={{
+                      position: 'absolute',
+                      right: 10,
+                      background: 'none',
+                      border: 0,
+                      padding: 4,
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      color: 'var(--ink-500)',
+                    }}
+                  >
+                    <Icon name="close" size={12} />
+                  </button>
+                ) : null}
+              </div>
+
+              {/* Framed Scrollable Brands List */}
+              <div
+                style={{
+                  border: '1px solid var(--line)',
+                  borderRadius: 14,
+                  padding: '6px 4px 6px 6px',
+                  maxHeight: 220,
+                  overflowY: 'auto',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 2,
+                  scrollbarWidth: 'thin',
+                  scrollbarColor: 'var(--ink-200) transparent',
+                }}
+              >
+                {!brandSearch ? (
+                  <button
+                    type="button"
+                    onClick={() => setBrand('all')}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 8,
+                      background: brand === 'all' ? 'var(--surface-subtle)' : 'transparent',
+                      border: 0,
+                      borderRadius: 8,
+                      padding: '7px 10px',
+                      cursor: 'pointer',
+                      textAlign: 'left',
+                      font: brand === 'all' ? 'var(--type-label-sm)' : 'var(--type-link)',
+                      color: brand === 'all' ? 'var(--ink)' : 'var(--ink-700)',
+                      transition: 'background 120ms ease, color 120ms ease',
+                    }}
+                  >
+                    <span>{t.all}</span>
+                    <span style={{ font: 'var(--type-caption-tight)', color: 'var(--ink-500)' }}>
+                      {listed.length}
+                    </span>
+                  </button>
+                ) : null}
+
+                {filteredBrands.map((b) => {
+                  const isSelected = brand.trim().toLowerCase() === b.toLowerCase();
+                  return (
+                    <button
+                      key={b}
+                      type="button"
+                      onClick={() => setBrand(isSelected ? 'all' : b)}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 8,
+                        background: isSelected ? 'var(--surface-subtle)' : 'transparent',
+                        border: 0,
+                        borderRadius: 8,
+                        padding: '7px 10px',
+                        cursor: 'pointer',
+                        textAlign: 'left',
+                        font: isSelected ? 'var(--type-label-sm)' : 'var(--type-link)',
+                        color: isSelected ? 'var(--ink)' : 'var(--ink-700)',
+                        transition: 'background 120ms ease, color 120ms ease',
+                      }}
+                    >
+                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {formatBrand(b)}
+                      </span>
+                      <span style={{ font: 'var(--type-caption-tight)', color: 'var(--ink-500)', flexShrink: 0 }}>
+                        {brandCounts[b] || 0}
+                      </span>
+                    </button>
+                  );
+                })}
+
+                {filteredBrands.length === 0 ? (
+                  <div style={{ padding: '16px 8px', textAlign: 'center', color: 'var(--ink-500)', font: 'var(--type-caption-tight)' }}>
+                    {t.noBrandsFound || 'No brands match'}
+                  </div>
+                ) : null}
+              </div>
             </div>
             <div style={{ height: 1, background: 'var(--line)' }} />
 
@@ -308,8 +461,7 @@ export function Shop() {
                         style={{
                           font: 'var(--type-caption-tight)',
                           color: 'var(--ink-500)',
-                          textTransform: 'uppercase',
-                          letterSpacing: '1.4px',
+                          letterSpacing: '0.4px',
                         }}
                       >
                         {card.brand}

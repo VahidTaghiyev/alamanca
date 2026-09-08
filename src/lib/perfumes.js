@@ -49,6 +49,29 @@ function statusOf(product) {
   return product.listed === false ? PERFUME_STATUS.ARCHIVED : PERFUME_STATUS.ACTIVE;
 }
 
+export function formatBrand(str) {
+  if (!str) return '';
+  const minorWords = new Set(['de', 'di', 'la', 'du', 'et', 'and', 'of', 'in', 'von', 'van']);
+  return String(str)
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .map((word, index) => {
+      if (!word) return '';
+      if (index > 0 && minorWords.has(word)) return word;
+      return word
+        .split('-')
+        .map((sub) => {
+          return sub
+            .split(/['’]/)
+            .map((part) => (part ? part.charAt(0).toUpperCase() + part.slice(1) : ''))
+            .join("'");
+        })
+        .join('-');
+    })
+    .join(' ');
+}
+
 export function normalizePerfumeRecord(product, slugSource = []) {
   const now = new Date().toISOString();
   const images = Array.isArray(product.images)
@@ -61,6 +84,7 @@ export function normalizePerfumeRecord(product, slugSource = []) {
 
   return {
     ...product,
+    brand: formatBrand(product.brand),
     slug: product.slug ? slugify(product.slug) : buildUniqueSlug(product.name, slugSource, product.id),
     description: product.description || product.desc || '',
     notes: product.notes || { top: [], heart: [], base: [] },

@@ -117,8 +117,7 @@ export function PerfumeDetail() {
               style={{
                 font: 'var(--type-caption-tight)',
                 color: 'var(--ink-500)',
-                textTransform: 'uppercase',
-                letterSpacing: '1.4px',
+                letterSpacing: '0.4px',
               }}
             >
               {model.brand}

@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import fs from 'fs';
 import path from 'path';
-import { prisma, productToClient, getSettings, finalPrice } from '../lib/db.js';
+import { prisma, productToClient, getSettings, finalPrice, formatBrand } from '../lib/db.js';
 import { requireAdmin } from '../middleware/auth.js';
 import { buildUniqueSlug } from '../lib/slug.js';
 
@@ -95,6 +95,26 @@ router.put('/:id', requireAdmin, async (req, res) => {
   res.json(productToClient(product));
 });
 
+router.delete('/erase', requireAdmin, async (_req, res) => {
+  try {
+    const result = await prisma.product.deleteMany({});
+    res.json({ success: true, count: result.count });
+  } catch (err) {
+    console.error('Failed to erase products:', err);
+    res.status(500).json({ error: 'Failed to erase products' });
+  }
+});
+
+router.post('/erase', requireAdmin, async (_req, res) => {
+  try {
+    const result = await prisma.product.deleteMany({});
+    res.json({ success: true, count: result.count });
+  } catch (err) {
+    console.error('Failed to erase products:', err);
+    res.status(500).json({ error: 'Failed to erase products' });
+  }
+});
+
 router.delete('/:id', requireAdmin, async (req, res) => {
   const existing = await prisma.product.findUnique({ where: { id: req.params.id } });
   if (!existing) return res.status(404).json({ error: 'Not found' });
@@ -134,7 +154,7 @@ router.post('/sync', requireAdmin, async (req, res) => {
       if (!item.sku || !item.name) continue;
       
       const price = item.pricing?.final_price || item.pricing?.sale_price || item.pricing?.retail_price || 0;
-      const brand = item.brand || 'Unknown';
+      const brand = formatBrand(item.brand || 'Unknown');
       const name = item.name;
       const sku = item.sku;
       const type = item.type || 'EDP';

@@ -1,8 +1,8 @@
-import { useMemo, useRef } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Icon, PillButton, SizeChip } from '../ds/components.jsx';
 import { useStore } from '../store/StoreContext.jsx';
 import { useUi } from '../store/UiContext.jsx';
-import { isActivePerfume } from '../lib/perfumes.js';
+import { isActivePerfume, formatBrand } from '../lib/perfumes.js';
 import { useOverlayEnter } from '../anim/motion.js';
 
 export function FiltersSheet() {
@@ -11,10 +11,18 @@ export function FiltersSheet() {
   const overlayRef = useRef(null);
   useOverlayEnter(overlayRef, filtersOpen);
 
+  const [brandSearch, setBrandSearch] = useState('');
+
   const brands = useMemo(
-    () => Array.from(new Set(products.filter(isActivePerfume).map((p) => p.brand))).sort(),
+    () => Array.from(new Set(products.filter(isActivePerfume).map((p) => formatBrand(p.brand)))).sort((a, b) => a.localeCompare(b)),
     [products],
   );
+
+  const filteredBrands = useMemo(() => {
+    const term = brandSearch.trim().toLowerCase();
+    if (!term) return brands;
+    return brands.filter((b) => b.toLowerCase().includes(term));
+  }, [brands, brandSearch]);
 
   if (!filtersOpen) return null;
 
@@ -85,14 +93,124 @@ export function FiltersSheet() {
 
         <div style={{ height: 1, background: 'var(--line)' }} />
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <span style={{ font: 'var(--type-label)' }}>{t.brand}</span>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {[{ label: t.all, v: 'all' }, ...brands.map((b) => ({ label: b, v: b }))].map((o) => (
-              <SizeChip key={o.v} size="sm" selected={brand === o.v} onClick={() => setBrand(o.v)}>
-                {o.label}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <span style={{ font: 'var(--type-label)' }}>{t.brand}</span>
+            {brand !== 'all' ? (
+              <button
+                type="button"
+                onClick={() => setBrand('all')}
+                style={{
+                  background: 'none',
+                  border: 0,
+                  padding: 0,
+                  cursor: 'pointer',
+                  font: 'var(--type-caption-tight)',
+                  color: 'var(--ink-500)',
+                  textDecoration: 'underline',
+                }}
+              >
+                {t.clearFilter || 'Clear'}
+              </button>
+            ) : null}
+          </div>
+
+          {/* Search bar inside brands box */}
+          <div
+            style={{
+              position: 'relative',
+              display: 'flex',
+              alignItems: 'center',
+            }}
+          >
+            <span
+              style={{
+                position: 'absolute',
+                left: 12,
+                pointerEvents: 'none',
+                display: 'flex',
+                alignItems: 'center',
+                color: 'var(--ink-500)',
+              }}
+            >
+              <Icon name="search" size={16} />
+            </span>
+            <input
+              type="text"
+              value={brandSearch}
+              onChange={(e) => setBrandSearch(e.target.value)}
+              placeholder={t.searchBrands || 'Search brands...'}
+              style={{
+                width: '100%',
+                height: 40,
+                padding: '0 32px 0 36px',
+                borderRadius: 'var(--radius-pill)',
+                background: 'var(--surface-subtle)',
+                border: '1px solid transparent',
+                font: 'var(--type-caption-tight)',
+                color: 'var(--ink)',
+                boxSizing: 'border-box',
+                outline: 'none',
+              }}
+            />
+            {brandSearch ? (
+              <button
+                type="button"
+                onClick={() => setBrandSearch('')}
+                aria-label="Clear brand search"
+                style={{
+                  position: 'absolute',
+                  right: 10,
+                  background: 'none',
+                  border: 0,
+                  padding: 4,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  color: 'var(--ink-500)',
+                }}
+              >
+                <Icon name="close" size={12} />
+              </button>
+            ) : null}
+          </div>
+
+          {/* Framed scrollable chips container */}
+          <div
+            style={{
+              border: '1px solid var(--line)',
+              borderRadius: 14,
+              padding: 10,
+              maxHeight: 180,
+              overflowY: 'auto',
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 8,
+              alignContent: 'flex-start',
+              scrollbarWidth: 'thin',
+              scrollbarColor: 'var(--ink-200) transparent',
+            }}
+          >
+            {!brandSearch ? (
+              <SizeChip size="sm" selected={brand === 'all'} onClick={() => setBrand('all')}>
+                {t.all}
+              </SizeChip>
+            ) : null}
+            {filteredBrands.map((b) => (
+              <SizeChip
+                key={b}
+                size="sm"
+                selected={brand.trim().toLowerCase() === b.toLowerCase()}
+                onClick={() => setBrand(brand.trim().toLowerCase() === b.toLowerCase() ? 'all' : b)}
+              >
+                {b}
               </SizeChip>
             ))}
+            {filteredBrands.length === 0 ? (
+              <span style={{ font: 'var(--type-caption-tight)', color: 'var(--ink-500)', padding: 4 }}>
+                {t.noBrandsFound || 'No brands match'}
+              </span>
+            ) : null}
           </div>
         </div>
 

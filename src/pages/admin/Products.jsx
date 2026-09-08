@@ -34,11 +34,12 @@ const fieldBase = {
 };
 
 export function Products() {
-  const { t, lang, products, money, finalPrice, rate, isDesktop, isMobile, toastKey, saveProduct, archiveProduct, unarchiveProduct, syncCatalog } = useStore();
+  const { t, lang, products, money, finalPrice, rate, isDesktop, isMobile, toastKey, saveProduct, archiveProduct, unarchiveProduct, syncCatalog, eraseProducts } = useStore();
   const [section, setSection] = useState('active');
   const [formOpen, setFormOpen] = useState(false);
   const [formId, setFormId] = useState(null);
   const [isSyncing, setIsSyncing] = useState(false);
+  const [isErasing, setIsErasing] = useState(false);
   const [form, setForm] = useState(BLANK);
   const formRef = useRef(null);
   useOverlayEnter(formRef, formOpen);
@@ -138,6 +139,24 @@ export function Products() {
     await unarchiveProduct(id);
     triggerPerfumeRevalidation(['/perfumes', product?.slug ? `/perfumes/${product.slug}` : null].filter(Boolean));
     toastKey('toastRestored');
+  };
+
+  const eraseDb = async () => {
+    const confirmMsg =
+      t.apEraseDbConfirm ||
+      'Are you sure you want to completely erase the fragrance database? All fragrances will be permanently deleted.';
+    if (!window.confirm(confirmMsg)) return;
+    setIsErasing(true);
+    try {
+      const res = await eraseProducts();
+      triggerPerfumeRevalidation(['/perfumes']);
+      toastKey('toastDatabaseErased');
+      alert(`Fragrance database erased! (${res?.count ?? 0} fragrances deleted)`);
+    } catch (err) {
+      alert('Failed to erase fragrance database: ' + (err.message || 'Unknown error'));
+    } finally {
+      setIsErasing(false);
+    }
   };
 
   const previewPrice = money(
@@ -289,8 +308,20 @@ export function Products() {
               alert('Sync failed: ' + err.message);
             }
             setIsSyncing(false);
-          }} disabled={isSyncing}>
+          }} disabled={isSyncing || isErasing}>
             {isSyncing ? 'Syncing...' : 'Add/Update Fragrances'}
+          </PillButton>
+          <PillButton
+            size="md"
+            onClick={eraseDb}
+            disabled={isErasing || isSyncing}
+            style={{
+              color: 'var(--sale)',
+              boxShadow: 'inset 0 0 0 1px var(--sale)',
+              background: 'transparent',
+            }}
+          >
+            {isErasing ? 'Erasing...' : (t.apEraseDb || 'Erase Database')}
           </PillButton>
           <PillButton size="md" onClick={openNew}>
             {t.apAdd}

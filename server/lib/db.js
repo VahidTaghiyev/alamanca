@@ -18,6 +18,29 @@ export function etaWindow(from = new Date()) {
   return `${formatDateLabel(etaFrom)} – ${formatDateLabel(etaTo)}`;
 }
 
+export function formatBrand(str) {
+  if (!str) return '';
+  const minorWords = new Set(['de', 'di', 'la', 'du', 'et', 'and', 'of', 'in', 'von', 'van']);
+  return String(str)
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .map((word, index) => {
+      if (!word) return '';
+      if (index > 0 && minorWords.has(word)) return word;
+      return word
+        .split('-')
+        .map((sub) => {
+          return sub
+            .split(/['’]/)
+            .map((part) => (part ? part.charAt(0).toUpperCase() + part.slice(1) : ''))
+            .join("'");
+        })
+        .join('-');
+    })
+    .join(' ');
+}
+
 export function productToClient(p) {
   let notes = { top: [], heart: [], base: [] };
   try {
@@ -28,7 +51,7 @@ export function productToClient(p) {
   return {
     id: p.id,
     slug: p.slug,
-    brand: p.brand,
+    brand: formatBrand(p.brand),
     name: p.name,
     size: p.size,
     conc: p.conc,

@@ -38,6 +38,7 @@ export const api = {
   updateProduct: (id, body) => request(`/api/products/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify(body) }),
   deleteProduct: (id) => request(`/api/products/${encodeURIComponent(id)}`, { method: 'DELETE' }),
   syncCatalog: () => request('/api/products/sync', { method: 'POST', body: '{}' }),
+  eraseProducts: () => request('/api/products/erase', { method: 'DELETE' }),
 
   getSettings: () => request('/api/settings'),
   updateSettings: (body) => request('/api/settings', { method: 'PATCH', body: JSON.stringify(body) }),
