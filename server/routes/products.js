@@ -95,7 +95,11 @@ router.put('/:id', requireAdmin, async (req, res) => {
   res.json(productToClient(product));
 });
 
-router.delete('/erase', requireAdmin, async (_req, res) => {
+// [3.x] Require explicit confirmation to prevent accidental catalog wipe
+router.delete('/erase', requireAdmin, async (req, res) => {
+  if (req.query.confirm !== 'yes') {
+    return res.status(400).json({ error: 'Add ?confirm=yes to confirm deletion of ALL products' });
+  }
   try {
     const result = await prisma.product.deleteMany({});
     res.json({ success: true, count: result.count });
@@ -105,7 +109,10 @@ router.delete('/erase', requireAdmin, async (_req, res) => {
   }
 });
 
-router.post('/erase', requireAdmin, async (_req, res) => {
+router.post('/erase', requireAdmin, async (req, res) => {
+  if (req.query.confirm !== 'yes' && req.body?.confirm !== 'yes') {
+    return res.status(400).json({ error: 'Add confirm=yes to confirm deletion of ALL products' });
+  }
   try {
     const result = await prisma.product.deleteMany({});
     res.json({ success: true, count: result.count });

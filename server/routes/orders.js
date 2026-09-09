@@ -8,11 +8,14 @@ import {
   formatDateLabel,
   etaWindow,
 } from '../lib/db.js';
-import { requireAdmin, requireAuth } from '../middleware/auth.js';
+import { requireAdmin, requireAuth, optionalAuth } from '../middleware/auth.js';
 import { createPaymentSession } from '../services/payment.js';
 import { notifyCustomer, notifyAdmin } from '../services/notifications.js';
+import { orderCreateLimiter } from '../middleware/rateLimiter.js';
 
 const router = Router();
+
+const MAX_ITEM_QTY = 20; // Sane upper bound per line-item
 
 async function computeTotals(items) {
   const settings = await getSettings();
@@ -22,10 +25,23 @@ async function computeTotals(items) {
 
   let subtotal = 0;
   for (const [id, qty] of items) {
+    // [2.5] Validate quantity: must be a positive integer within a sane max
+    if (!Number.isInteger(qty) || qty <= 0) {
+      throw new Error(`Invalid quantity for product: ${id}`);
+    }
+    if (qty > MAX_ITEM_QTY) {
+      throw new Error(`Quantity too large for product: ${id} (max ${MAX_ITEM_QTY})`);
+    }
+
     const p = map[id];
     if (!p || p.status !== 'ACTIVE' || !p.listed) {
       throw new Error(`Product unavailable: ${id}`);
     }
+    // [2.5] Reject out-of-stock products
+    if (p.stock === 'out') {
+      throw new Error(`Product out of stock: ${id}`);
+    }
+
     subtotal += finalPrice(p, settings.exchangeRate) * qty;
   }
 
@@ -33,20 +49,39 @@ async function computeTotals(items) {
   return { subtotal, fee, total: subtotal + fee, settings };
 }
 
+// [2.6] FIX: /track requires exact phone match (not `contains`) to prevent enumeration.
+// Both order ID and phone are accepted, but phone must be an exact match.
 router.get('/track', async (req, res) => {
   const q = String(req.query.q || '').trim();
   if (!q) return res.status(400).json({ error: 'Query required' });
 
+  const normalized = q.replace(/\s/g, '');
   const order = await prisma.order.findFirst({
     where: {
-      OR: [{ id: q.toUpperCase() }, { phone: { contains: q.replace(/\s/g, '') } }],
+      OR: [
+        { id: q.toUpperCase() },
+        { phone: normalized }, // exact match, not `contains`
+      ],
       paymentStatus: 'paid',
     },
     orderBy: { createdAt: 'desc' },
   });
 
   if (!order) return res.status(404).json({ error: 'Not found' });
-  res.json(orderToClient(order));
+
+  // Return limited info for public tracking — strip PII
+  const client = orderToClient(order);
+  res.json({
+    id: client.id,
+    status: client.status,
+    paymentStatus: client.paymentStatus,
+    date: client.date,
+    carrier: client.carrier,
+    eta: client.eta,
+    note: client.note,
+    totalAzn: client.totalAzn,
+    items: client.items,
+  });
 });
 
 router.get('/mine', requireAuth, async (req, res) => {
@@ -55,10 +90,23 @@ router.get('/mine', requireAuth, async (req, res) => {
   res.json(orders.filter((order) => order.email.toLowerCase() === email).map(orderToClient));
 });
 
-router.get('/:id', async (req, res) => {
+// [1.1] FIX: Require authentication — only the order owner or an admin can view full details
+router.get('/:id', optionalAuth, async (req, res) => {
   const order = await prisma.order.findUnique({ where: { id: req.params.id } });
   if (!order) return res.status(404).json({ error: 'Not found' });
-  res.json(orderToClient(order));
+
+  // Allow if user is admin
+  if (req.user?.role === 'admin') {
+    return res.json(orderToClient(order));
+  }
+
+  // Allow if authenticated user's email matches order email
+  if (req.user?.email && req.user.email.toLowerCase() === order.email.toLowerCase()) {
+    return res.json(orderToClient(order));
+  }
+
+  // Unauthenticated or wrong user — deny
+  return res.status(401).json({ error: 'Unauthorized' });
 });
 
 router.get('/', requireAdmin, async (_req, res) => {
@@ -66,7 +114,8 @@ router.get('/', requireAdmin, async (_req, res) => {
   res.json(orders.map(orderToClient));
 });
 
-router.post('/', async (req, res) => {
+// [2.1] Rate limit order creation
+router.post('/', orderCreateLimiter, async (req, res) => {
   const { customer, phone, email, city, address, items } = req.body || {};
   if (!customer?.trim() || !phone?.trim() || !email?.trim() || !city || !address?.trim() || !items?.length) {
     return res.status(400).json({ error: 'Missing required fields' });

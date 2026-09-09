@@ -2,11 +2,19 @@ const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 async function request(path, options = {}) {
   const { headers: extraHeaders, ...rest } = options;
+  
+  // Extract CSRF token from cookie
+  const match = document.cookie.match(/(?:^|;\s*)alamanca_csrf=([^;]*)/);
+  const csrfToken = match ? decodeURIComponent(match[1]) : '';
+  
+  const isStateChanging = rest.method && !['GET', 'HEAD', 'OPTIONS'].includes(rest.method.toUpperCase());
+  
   const res = await fetch(`${API_BASE}${path}`, {
     credentials: 'include',
     ...rest,
     headers: {
       'Content-Type': 'application/json',
+      ...(isStateChanging && csrfToken ? { 'x-csrf-token': csrfToken } : {}),
       ...(extraHeaders || {}),
     },
   });

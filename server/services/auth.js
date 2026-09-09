@@ -5,6 +5,26 @@ import { prisma } from '../lib/db.js';
 const SESSION_DAYS = 7;
 const SESSION_SECRET = process.env.SESSION_SECRET || 'dev-secret-change-me';
 
+// [1.4] Hard-fail in production if placeholder secrets are still set
+const PLACEHOLDER_SECRETS = [
+  'change-me-to-a-long-random-string',
+  'dev-secret-change-me',
+];
+const PLACEHOLDER_PASSWORDS = ['adminaz'];
+
+if (process.env.NODE_ENV === 'production') {
+  if (PLACEHOLDER_SECRETS.includes(SESSION_SECRET)) {
+    throw new Error(
+      'FATAL: SESSION_SECRET is still a placeholder value. Generate a long random string before deploying to production.',
+    );
+  }
+  if (PLACEHOLDER_PASSWORDS.includes(process.env.ADMIN_PASSWORD)) {
+    throw new Error(
+      'FATAL: ADMIN_PASSWORD is still the default value. Change it before deploying to production.',
+    );
+  }
+}
+
 export async function ensureAdminUser() {
   const email = (process.env.ADMIN_EMAIL || 'alamanca@admin.az').toLowerCase();
   const password = process.env.ADMIN_PASSWORD || 'adminaz';
@@ -107,11 +127,16 @@ export function signCookie(token) {
   return `${token}.${sig}`;
 }
 
+// [2.2] Timing-safe signature comparison to prevent timing attacks
 export function verifyCookie(value) {
   if (!value || !value.includes('.')) return null;
   const [token, sig] = value.split('.');
   const expected = crypto.createHmac('sha256', SESSION_SECRET).update(token).digest('hex');
-  if (sig !== expected) return null;
+  const sigBuf = Buffer.from(sig, 'utf8');
+  const expectedBuf = Buffer.from(expected, 'utf8');
+  if (sigBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(sigBuf, expectedBuf)) {
+    return null;
+  }
   return token;
 }
 

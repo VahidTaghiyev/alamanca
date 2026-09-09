@@ -2,12 +2,14 @@ import { Router } from 'express';
 import { markOrderPaid } from './orders.js';
 import { verifyEpointWebhook, isMockPayment } from '../services/payment.js';
 import { prisma } from '../lib/db.js';
+import { webhookLimiter } from '../middleware/rateLimiter.js';
 
 const router = Router();
 
 const mockTokens = new Map();
 
-router.post('/webhook/epoint', async (req, res) => {
+// [2.1] Rate limit the webhook endpoint
+router.post('/webhook/epoint', webhookLimiter, async (req, res) => {
   if (!verifyEpointWebhook(req.body || {})) {
     return res.status(403).json({ error: 'Invalid signature' });
   }
@@ -58,25 +60,54 @@ button{background:#111;color:#fff;border:0;padding:14px 24px;border-radius:999px
 </body></html>`);
 });
 
+// [1.3] FIX: Validate the mock token against the stored mapping before marking paid
 router.post('/mock/:token/complete', async (req, res) => {
-  const orderId = req.body?.order || req.query.order;
-  if (!orderId) return res.status(400).send('Missing order');
+  if (!isMockPayment()) {
+    return res.status(404).send('Mock payments disabled');
+  }
 
-  await markOrderPaid(orderId, `mock-${req.params.token}`);
+  const token = req.params.token;
+  const submittedOrderId = req.body?.order || req.query.order;
+  if (!submittedOrderId) return res.status(400).send('Missing order');
+
+  // Verify the token was actually issued and maps to the claimed order
+  const expectedOrderId = mockTokens.get(token);
+  if (!expectedOrderId || expectedOrderId !== submittedOrderId) {
+    return res.status(403).send('Invalid or expired payment token');
+  }
+
+  // Consume the token so it can't be replayed
+  mockTokens.delete(token);
+
+  await markOrderPaid(submittedOrderId, `mock-${token}`);
   const front = process.env.FRONTEND_URL || 'http://localhost:5173';
-  res.redirect(`${front}/payment/return?status=success&order=${encodeURIComponent(orderId)}`);
+  res.redirect(`${front}/payment/return?status=success&order=${encodeURIComponent(submittedOrderId)}`);
 });
 
 router.post('/mock/:token/fail', async (req, res) => {
-  const orderId = req.body?.order || req.query.order;
-  if (orderId) {
-    await prisma.order.updateMany({
-      where: { id: orderId, paymentStatus: 'pending' },
-      data: { paymentStatus: 'failed', status: 'cancelled' },
-    });
+  if (!isMockPayment()) {
+    return res.status(404).send('Mock payments disabled');
   }
+
+  const token = req.params.token;
+  const submittedOrderId = req.body?.order || req.query.order;
+
+  // [1.3] Also validate on the fail path
+  const expectedOrderId = mockTokens.get(token);
+  if (!expectedOrderId || (submittedOrderId && expectedOrderId !== submittedOrderId)) {
+    return res.status(403).send('Invalid or expired payment token');
+  }
+
+  const orderId = expectedOrderId;
+  mockTokens.delete(token);
+
+  await prisma.order.updateMany({
+    where: { id: orderId, paymentStatus: 'pending' },
+    data: { paymentStatus: 'failed', status: 'cancelled' },
+  });
+
   const front = process.env.FRONTEND_URL || 'http://localhost:5173';
-  res.redirect(`${front}/payment/return?status=failed&order=${encodeURIComponent(orderId || '')}`);
+  res.redirect(`${front}/payment/return?status=failed&order=${encodeURIComponent(orderId)}`);
 });
 
 export default router;

@@ -1,4 +1,5 @@
 import { PrismaClient } from '@prisma/client';
+import crypto from 'crypto';
 
 export const prisma = new PrismaClient();
 
@@ -113,7 +114,12 @@ export async function getSettings() {
   return settings;
 }
 
+// [1.2] Non-sequential, non-guessable order IDs (defense in depth against IDOR)
 export async function nextOrderId() {
-  const count = await prisma.order.count();
-  return `ALM-${2845 + count}`;
+  const random = crypto.randomBytes(4).toString('hex').toUpperCase(); // 8 hex chars
+  const id = `ALM-${random}`;
+  // Extremely unlikely collision, but check just in case
+  const existing = await prisma.order.findUnique({ where: { id } });
+  if (existing) return nextOrderId(); // retry on collision
+  return id;
 }
